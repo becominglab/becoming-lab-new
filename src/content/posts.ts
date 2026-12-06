@@ -1,6 +1,7 @@
 // 読みもの（サイト原本）。note に書いた記事の全文を、サイト側に保存したものです。
 // 本文は content/posts/*.json に1記事1ファイル。記事を足すときは JSON を1つ追加して ALL に並べます。
 // ここに無い記事（note に新しく書いたもの）は、これまでどおり note から読み込んで表示します。
+import n20261206switch from "./posts/n20261206switch.json";
 import n0793e8882ae6 from "./posts/n0793e8882ae6.json";
 import n0fdd9dd0b463 from "./posts/n0fdd9dd0b463.json";
 import n1571dd809b94 from "./posts/n1571dd809b94.json";
@@ -27,7 +28,7 @@ export type Post = {
   bodyHtml: string;
 };
 
-const ALL = [n0793e8882ae6, n0fdd9dd0b463, n1571dd809b94, n2de3d0e6a249, n3171c15e34aa, n518896855552, n70f6eb7ecc79, n844e5e4283fd, ncdfe7fd34734, ncefcebd992a2, nda0632c5f6b9, nf8c3104ab635, nf9c361eed92b, nfc680ed998b2] as unknown as Post[];
+const ALL = [n20261206switch, n0793e8882ae6, n0fdd9dd0b463, n1571dd809b94, n2de3d0e6a249, n3171c15e34aa, n518896855552, n70f6eb7ecc79, n844e5e4283fd, ncdfe7fd34734, ncefcebd992a2, nda0632c5f6b9, nf8c3104ab635, nf9c361eed92b, nfc680ed998b2] as unknown as Post[];
 
 /** 新しい順 */
 export const posts: Post[] = [...ALL].sort((a, b) =>

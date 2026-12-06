@@ -42,7 +42,7 @@ const noteKeyOf = (link: string) =>
   (link.match(/\/n\/(n[0-9a-z]+)/) || [])[1] ?? null;
 
 export default async function BlogPage() {
-  // サイトに全文がある記事を並べ、note にだけある新しい記事があれば先頭に足す
+  // サイトに全文がある記事と note にだけある記事を、新しい順に並べる
   const siteKeys = new Set(sitePosts.map((p) => p.key));
   const fresh = (await fetchNotePosts()).filter((p) => {
     const k = noteKeyOf(p.link);
@@ -56,7 +56,7 @@ export default async function BlogPage() {
       date: formatArticleDate(p.publishedAt),
       excerpt: p.excerpt.length > 90 ? `${p.excerpt.slice(0, 90)}…` : p.excerpt,
     })),
-  ];
+  ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="bc">

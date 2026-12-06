@@ -128,18 +128,20 @@ export default async function NoteArticlePage({ params }: any) {
             >
               「自分で選んだ道」について →
             </Link>
-            <p className="mt-8 text-sm leading-relaxed text-gray-500">
-              スキやコメントは{" "}
-              <a
-                href={a.noteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1B6B7A] underline underline-offset-4"
-              >
-                note
-              </a>{" "}
-              からどうぞ。
-            </p>
+            {a.noteUrl && (
+              <p className="mt-8 text-sm leading-relaxed text-gray-500">
+                スキやコメントは{" "}
+                <a
+                  href={a.noteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1B6B7A] underline underline-offset-4"
+                >
+                  note
+                </a>{" "}
+                からどうぞ。
+              </p>
+            )}
           </>
         ) : (
           <>
