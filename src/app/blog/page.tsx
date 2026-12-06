@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { fetchNotePosts } from "@/lib/note";
-import { posts as sitePosts } from "@/content/posts";
+import { posts as sitePosts, siteKeyForNoteKey } from "@/content/posts";
 import { formatArticleDate } from "@/lib/note-article";
 import "@/styles/becoming.css";
 
@@ -43,7 +43,8 @@ const noteKeyOf = (link: string) =>
 
 export default async function BlogPage() {
   // サイトに全文がある記事と note にだけある記事を、新しい順に並べる
-  const siteKeys = new Set(sitePosts.map((p) => p.key));
+  // サイト記事の別稿として note にある記事は、一覧に重ねて出さない
+  const siteKeys = new Set([...sitePosts.map((p) => p.key), ...Object.keys(siteKeyForNoteKey)]);
   const fresh = (await fetchNotePosts()).filter((p) => {
     const k = noteKeyOf(p.link);
     return !k || !siteKeys.has(k);

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { posts, findPost } from "@/content/posts";
+import { posts, findPost, siteKeyForNoteKey } from "@/content/posts";
 
 const USER = "becominglab";
 const SITE_URL = "https://becominglab.life";
@@ -50,7 +50,7 @@ export function sanitizeNoteBody(html: string): string {
 export async function fetchNoteKeys(limit = 24): Promise<string[]> {
   const localKeys = posts.map((p) => p.key);
   const remote = await fetchRemoteNoteKeys(limit);
-  return [...new Set([...localKeys, ...remote])];
+  return [...new Set([...localKeys, ...remote])].filter((k) => !siteKeyForNoteKey[k]);
 }
 
 async function fetchRemoteNoteKeys(limit: number): Promise<string[]> {

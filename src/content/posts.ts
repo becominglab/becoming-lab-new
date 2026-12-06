@@ -37,6 +37,17 @@ export const posts: Post[] = [...ALL].sort((a, b) =>
 
 export const findPost = (key: string) => posts.find((p) => p.key === key) ?? null;
 
+/**
+ * note 側に「別稿」があるサイト記事の対応表（note 記事のキー → サイト記事のキー）。
+ * サイト記事の noteUrl に、自分のキーとは違う note 記事のURLを入れると、ここに載ります。
+ * 載った note 記事は読みもの一覧に出さず、/blog/<noteのキー> はサイト記事へ転送します。
+ */
+export const siteKeyForNoteKey: Record<string, string> = Object.fromEntries(
+  posts
+    .map((p) => [(p.noteUrl.match(/\/n\/(n[0-9a-z]+)/) || [])[1], p.key] as const)
+    .filter(([noteKey, key]) => noteKey && noteKey !== key)
+);
+
 /** 読みもの → 関連する手引き（/guide/[slug]）。記事の末尾に案内を出す */
 export const relatedGuideSlug: Record<string, string> = {
   n844e5e4283fd: "hitori-sanka-community-tokyo",

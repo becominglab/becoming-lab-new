@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import {
   fetchNoteArticle,
@@ -10,7 +10,7 @@ import {
 } from "@/lib/note-article";
 import JsonLd from "@/components/JsonLd";
 import { articleJsonLd, articleBreadcrumbJsonLd } from "@/content/article-schema";
-import { relatedGuideSlug } from "@/content/posts";
+import { relatedGuideSlug, siteKeyForNoteKey } from "@/content/posts";
 import { findGuide } from "@/content/guides";
 
 export const revalidate = 3600;
@@ -49,6 +49,8 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
 
 export default async function NoteArticlePage({ params }: any) {
   const { key } = await params;
+  // note 側の別稿のキーで来たら、サイト記事へ転送する
+  if (siteKeyForNoteKey[key]) permanentRedirect(`/blog/${siteKeyForNoteKey[key]}`);
   const a = await fetchNoteArticle(key);
   if (!a) notFound();
   const guide = a.local ? findGuide(relatedGuideSlug[a.key] ?? "") : null;
