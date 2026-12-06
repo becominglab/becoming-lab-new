@@ -53,4 +53,5 @@ export const relatedGuideSlug: Record<string, string> = {
   nf9c361eed92b: "90kg-kara-hashiru",
   n70f6eb7ecc79: "erabinaosu-40-50",
   nfc680ed998b2: "jinsei-wo-kataru",
+  n20261206switch: "erabinaosu-40-50",
 };
