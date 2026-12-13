@@ -1,0 +1,83 @@
+name: 読みものを追加
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 公開済みのnote記事URL（becominglab）
+        required: true
+        type: string
+      article:
+        description: サイト版の原稿（段落は¶で区切り、見出しの先頭は##）
+        required: true
+        type: string
+      publish:
+        description: 内容を確認しました。mainに追加して公開します
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  reading:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 原稿を確認して一覧を更新
+        env:
+          ARTICLE: ${{ inputs.article }}
+          NOTE_URL: ${{ inputs.url }}
+        run: |
+          python3 - <<'PY'
+          import html, json, os, re
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          def check(ok, message):
+              if not ok:
+                  raise SystemExit(message)
+
+          match = re.fullmatch(r'https://note\.com/becominglab/n/(n[a-z0-9]{8,32})/?(?:\?[^\s]*)?', os.environ['NOTE_URL'].strip())
+          check(match, 'becominglab の公開済み記事URLを指定してください。')
+          key = match[1]
+          url = 'https://note.com/becominglab/n/' + key
+          parts = [s.strip() for s in re.split(r'[¶\r\n]+', os.environ['ARTICLE']) if s.strip()]
+          check(len(parts) >= 3 and len(parts[0]) <= 120 and len(parts[1]) <= 300, 'タイトル、リード、本文を¶で区切ってください。')
+          title, lead, *body = parts
+          check(not lead.startswith('#'), 'タイトルの直後にリードが必要です。')
+          blocks = []
+          for s in [lead, *body]:
+              tag = 'h2' if s.startswith('##') else 'p'
+              value = s[2:].strip() if tag == 'h2' else s
+              check(value, '見出しを入力してください。')
+              blocks.append(f'<{tag}>{html.escape(value)}</{tag}>')
+
+          directory = Path('src/content/posts')
+          dest = directory / (key + '.json')
+          for f in directory.glob('*.json'):
+              saved = json.loads(f.read_text())
+              check(saved['key'] != key and saved['title'] != title and saved.get('noteUrl','').split('?')[0].rstrip('/') != url, '同じ記事が登録済みです。上書きせず終了します。')
+          index = Path('src/content/posts.ts')
+          listing = Path('public/llms.txt')
+          ts = index.read_text()
+          txt = listing.read_text()
+          marker = 'const ALL = ['
+          heading = '## 読みもの（主宰者が書いた記事。全文をサイトに掲載）\n\n'
+          check(ts.count(marker) == 1 and txt.count(heading) == 1 and key not in ts + txt, '一覧の形式またはIDの重複を確認してください。')
+          post = dict(key=key, title=title, excerpt=lead, eyecatch=None,
+                      publishedAt=datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z'),
+                      noteUrl=url, tags=['更新を重ねる人生を','becominglab','自分で選んだ道','自己更新','挑戦の途中を生きる人へ'], bodyHtml=''.join(blocks))
+          with dest.open('x') as out:
+              out.write(json.dumps(post, ensure_ascii=False, indent=2) + '\n')
+          index.write_text(f'import {key} from "./posts/{key}.json";\n' + ts.replace(marker, marker + key + ', '))
+          listing.write_text(txt.replace(heading, heading + f'- https://becominglab.life/blog/{key}  {title}\n'))
+          print('更新先 https://becominglab.life/blog/' + key)
+          print('段落・見出し数', len(blocks))
+          PY
+          git add -- src/content/posts.ts src/content/posts/*.json public/llms.txt
+          git diff --cached --check
+          git diff --cached --stat
+      - name: 確認済みの記事を公開
+        if: inputs.publish
+        run: |
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '読みものを追加'
+          git push origin HEAD:main
