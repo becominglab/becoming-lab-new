@@ -1,3 +1,4 @@
+import nca654990cb19 from "./posts/nca654990cb19.json";
 import n232e7768899f from "./posts/n232e7768899f.json";
 import n919f099add4e from "./posts/n919f099add4e.json";
 // 読みもの（サイト原本）。note に書いた記事の全文を、サイト側に保存したものです。
@@ -33,7 +34,7 @@ export type Post = {
   bodyHtml: string;
 };
 
-const ALL = [n232e7768899f, n919f099add4e, n20261210artyoru, n20261210orikaeshi, n20261210kanousei, n20261206switch, n0793e8882ae6, n0fdd9dd0b463, n1571dd809b94, n2de3d0e6a249, n3171c15e34aa, n518896855552, n70f6eb7ecc79, n844e5e4283fd, ncdfe7fd34734, ncefcebd992a2, nda0632c5f6b9, nf8c3104ab635, nf9c361eed92b, nfc680ed998b2] as unknown as Post[];
+const ALL = [nca654990cb19, n232e7768899f, n919f099add4e, n20261210artyoru, n20261210orikaeshi, n20261210kanousei, n20261206switch, n0793e8882ae6, n0fdd9dd0b463, n1571dd809b94, n2de3d0e6a249, n3171c15e34aa, n518896855552, n70f6eb7ecc79, n844e5e4283fd, ncdfe7fd34734, ncefcebd992a2, nda0632c5f6b9, nf8c3104ab635, nf9c361eed92b, nfc680ed998b2] as unknown as Post[];
 
 /** 新しい順 */
 export const posts: Post[] = [...ALL].sort((a, b) =>
