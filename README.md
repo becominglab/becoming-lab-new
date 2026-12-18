@@ -31,6 +31,6 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`becominglab/becoming-lab-new` の `main` に変更が入ると、Vercel が自動でビルドし、成功後に [becominglab.life](https://becominglab.life/) に公開します。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+公開状況は [Vercel の Deployments](https://vercel.com/becominglabs-projects/becoming-lab-new/deployments) で、対象のコミットが Production で Ready になっていることを確認します。デプロイが作成されない場合は、[Git 設定](https://vercel.com/becominglabs-projects/becoming-lab-new/settings/git) の接続状態と、GitHub の Vercel アプリの許可対象に `becoming-lab-new` が含まれているかを確認してください。ほかのリポジトリを追加するときも既存の選択を維持してください。
