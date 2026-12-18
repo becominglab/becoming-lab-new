@@ -1,9 +1,9 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { fetchNotePosts } from "@/lib/note";
 import { posts as sitePosts, siteKeyForNoteKey } from "@/content/posts";
 import { formatArticleDate } from "@/lib/note-article";
-import "@/styles/becoming.css";
 
 export const revalidate = 3600;
 
@@ -22,21 +22,6 @@ export const metadata = {
 };
 
 const NOTE_URL = "https://note.com/becominglab";
-
-const rings = (cx: number, cy: number, count: number, step: number) =>
-  Array.from({ length: count }, (_, i) => (
-    <circle
-      key={i}
-      cx={cx}
-      cy={cy}
-      r={step * (i + 1)}
-      fill="none"
-      stroke="var(--bc-mist)"
-      strokeWidth="1"
-      opacity={Math.max(0.1, 0.9 - i * 0.13)}
-      style={{ animationDelay: `${i * 70}ms` }}
-    />
-  ));
 
 const noteKeyOf = (link: string) =>
   (link.match(/\/n\/(n[0-9a-z]+)/) || [])[1] ?? null;
@@ -61,21 +46,13 @@ export default async function BlogPage() {
 
   return (
     <div className="bc">
-      <section className="bc-hero bc-hero-sub">
-        <svg
-          className="bc-hero-rings"
-          viewBox="0 0 680 300"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          {rings(600, 150, 6, 46)}
-        </svg>
-        <div className="bc-wrap bc-hero-inner">
-          <p className="bc-eyebrow">BLOG</p>
-          <h1>読みもの</h1>
-          <p className="bc-voice">考えている途中のことを、そのまま置いています。</p>
-        </div>
-      </section>
+      <PageHero
+        scene="journal"
+        label="Journal"
+        title="読みもの"
+      >
+        <p>考えている途中のことを、そのまま置いています。</p>
+      </PageHero>
 
       <section className="bc-wrap bc-block">
         <Reveal>
@@ -106,7 +83,7 @@ export default async function BlogPage() {
         ) : (
           <>
             <div className="bc-posts">
-              {posts.map((p, i) => {
+              {posts.map((p) => {
                 const k = noteKeyOf(p.link);
                 const inner = (
                   <>
@@ -116,7 +93,7 @@ export default async function BlogPage() {
                   </>
                 );
                 return (
-                  <Reveal key={p.link} delay={i * 80}>
+                  <Reveal key={p.link}>
                     {k ? (
                       <Link className="bc-post" href={`/blog/${k}`}>
                         {inner}

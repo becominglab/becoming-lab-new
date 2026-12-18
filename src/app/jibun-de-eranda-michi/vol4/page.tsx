@@ -1,4 +1,5 @@
 // src/app/jibun-de-eranda-michi/vol4/page.tsx
+import PageHero from "@/components/PageHero";
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { eventJsonLd, breadcrumbJsonLd } from '@/content/event-schema';
@@ -12,31 +13,19 @@ const APPLY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfLLtEgLT6YTt1GbsieP
 
 export default function JibunVol4() {
   return (
-    <main className="min-h-screen bg-white text-stone-900">
+    <article className="bc-event">
       <JsonLd data={eventJsonLd(4)} />
       <JsonLd data={breadcrumbJsonLd([{ name: '自分で選んだ道', path: '/jibun-de-eranda-michi' }, { name: 'vol.4 佐藤加奈子', path: '/jibun-de-eranda-michi/vol4' }])} />
 
       {/* ヒーローセクション */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-            「自分で選んだ道」 vol.4
-          </span>
-          <h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-            最前線で戦う女性は、<br />
-            <span className="font-normal">何を見ているのか</span>
-          </h1>
-          <p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-            企業の課題解決を担う法人営業の最前線。<br />
-            建設DX・ICT領域で活躍するリーダー。<br />
-            成果を出し続ける思考と在り方に触れる。
-          </p>
-        </div>
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-        </div>
-      </section>
+      <PageHero
+        scene="talk"
+        label="自分で選んだ道　vol.04"
+        title={<>最前線で戦う女性は、<br />何を見ているのか</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
+        <p>企業の課題解決を担う法人営業の最前線。<br />建設DX・ICT領域で活躍するリーダー。<br />成果を出し続ける思考と在り方に触れる。</p>
+      </PageHero>
 
       {/* スピーカー紹介 */}
       <section className="px-6 py-24 bg-stone-50">
@@ -148,6 +137,6 @@ export default function JibunVol4() {
         </div>
       </section>
 
-    </main>
+    </article>
   );
 }

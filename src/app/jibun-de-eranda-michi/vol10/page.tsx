@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -19,22 +20,22 @@ export const metadata: Metadata = {
 
 export default function Vol10Page() {
   return (
-    <main className="min-h-screen bg-white text-stone-900">
+    <article className="bc-event">
       <JsonLd data={eventJsonLd(10)} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "自分で選んだ道", path: "/jibun-de-eranda-michi" },
         { name: "vol.10 山川胡桃", path },
       ])} />
 
-      <header className="px-6 pt-40 pb-20 text-center bg-gradient-to-b from-stone-100/60 to-white">
-        <p className="text-xs tracking-widest text-stone-600 mb-8">「自分で選んだ道」 vol.10　開催報告</p>
-        <h1 className="text-3xl md:text-5xl font-light leading-snug mb-8 tracking-tight">
-          人と人を繋ぎ、<br />
-          <span className="font-normal">人に与える生き方</span>
-        </h1>
+      <PageHero
+        scene="talk"
+        label="自分で選んだ道　vol.10　開催報告"
+        title={<>人と人を繋ぎ、<br />人に与える生き方</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
         <p className="text-xl">山川 胡桃さん</p>
-        <p className="mt-3 text-sm text-stone-600">2026年12月17日（木）<br />神田SDGsコネクション 3階</p>
-      </header>
+        <p className="mt-3 text-sm">2026年12月17日（木）<br />神田SDGsコネクション 3階</p>
+      </PageHero>
 
       <section className="px-6 py-20 bg-stone-50">
         <div className="max-w-2xl mx-auto">
@@ -75,6 +76,6 @@ export default function Vol10Page() {
           <Link href="/jibun-de-eranda-michi" className="text-sm text-stone-300 hover:text-white">← 「自分で選んだ道」一覧へ</Link>
         </p>
       </section>
-    </main>
+    </article>
   );
 }

@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { aboutJsonLd, breadcrumbJsonLd, becomingTerms, becomingTermsJsonLd } from "@/content/event-schema";
@@ -14,27 +15,31 @@ export default function ConceptPage() {
       <JsonLd data={becomingTermsJsonLd} />
       <JsonLd data={breadcrumbJsonLd([{ name: "コンセプト", path: "/concept" }])} />
       {/* ヘッダー */}
-      <section className="pt-32 pb-12">
-        <div className="max-w-2xl mx-auto px-8">
-          <p className="text-xs tracking-widest text-gray-400 mb-4">CONCEPT</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">becoming lab の思想</h1>
-        </div>
-      </section>
+      <PageHero
+        scene="coast"
+        label="Concept"
+        title="私たちについて"
+      >
+        <p>自分らしく、更新し続ける。</p>
+      </PageHero>
 
       {/* コミュニティとは */}
-      <section className="pb-16">
+      <section className="bc-opening">
         <div className="max-w-2xl mx-auto px-8">
-          <div className="space-y-4 text-gray-600 leading-relaxed text-lg">
-            <p>becoming labは、更新し続ける人が集まり、</p>
-            <p>自分で選んだ道を尊重し、</p>
-            <p>互いの挑戦と自己実現を応援し合うコミュニティです。</p>
+          <div className="bc-statement">
+            <p className="bc-overline">becoming lab の思想</p>
+            <p>
+              becoming labは、<span className="inline-block">更新し続ける人が集まり、</span><br />
+              自分で選んだ道を尊重し、<br />
+              互いの挑戦と自己実現を<span className="inline-block">応援し合うコミュニティです。</span>
+            </p>
             <p className="pt-4 text-gray-500">becoming labは、その人生の挑戦をアシストします。</p>
           </div>
         </div>
       </section>
 
       {/* メインコンテンツ */}
-      <section className="pb-20">
+      <section className="pb-20 bc-principles">
         <div className="max-w-2xl mx-auto px-8">
           {/* Mission */}
           <div className="mb-16">
@@ -142,7 +147,7 @@ export default function ConceptPage() {
       </section>
 
       {/* 二人からの手紙 */}
-      <section className="pb-20">
+      <section className="py-20 bg-stone-50">
         <div className="max-w-2xl mx-auto px-8">
           <p className="text-xs tracking-widest text-gray-400 mb-6">LETTER</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-8">なぜ、夫婦で becoming lab を始めたのか</h2>
@@ -199,7 +204,7 @@ export default function ConceptPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-stone-50">
+      <section className="py-20">
         <div className="max-w-2xl mx-auto px-8">
           <p className="text-xs tracking-widest text-gray-400 mb-4">PROMISE</p>
           <h2 className="text-xl font-bold text-gray-900 mb-6">ひとつだけ、お約束</h2>

@@ -7,7 +7,6 @@ import PastSpeakers from '@/components/PastSpeakers';
 import Voices from '@/components/Voices';
 import { formatDate, nextEvent } from '@/content/events';
 import { faqJsonLd } from '@/content/event-schema';
-import '@/styles/becoming.css';
 import '@/styles/home.css';
 
 export const revalidate = 3600;

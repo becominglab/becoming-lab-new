@@ -1,4 +1,5 @@
 // src/app/jibun-de-eranda-michi/vol7/page.tsx
+import PageHero from "@/components/PageHero";
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { eventJsonLd, breadcrumbJsonLd } from '@/content/event-schema';
@@ -8,34 +9,21 @@ title: '第七回 自分で選んだ道 vol.7',
 description: '一般社団法人学士会・村松健一さんが語る、目標を失って見つけた「人のために」という生き方。2026年9月17日、神田錦町にて開催。',
 };
 
-const APPLY_URL = 'https://forms.gle/vniGBrjt6wHem4s9A';
-
 export default function JibunVol7() {
 return (
-<main className="min-h-screen bg-white text-stone-900">
+<article className="bc-event">
       <JsonLd data={eventJsonLd(7)} />
       <JsonLd data={breadcrumbJsonLd([{ name: '自分で選んだ道', path: '/jibun-de-eranda-michi' }, { name: 'vol.7 村松健一', path: '/jibun-de-eranda-michi/vol7' }])} />
 
 {/* ヒーローセクション */}
-<section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-<div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-<div className="relative z-10 max-w-3xl mx-auto text-center">
-<span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-「自分で選んだ道」 vol.7
-</span>
-<h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-誰のために、<br />
-<span className="font-normal">今を歩く。</span>
-</h1>
-<p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-目標を失って見つけた、<br />
-「人のために」という生き方。
-</p>
-</div>
-<div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-<div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-</div>
-</section>
+<PageHero
+        scene="tokyo"
+        label="自分で選んだ道　vol.07"
+        title={<>誰のために、<br />今を歩く。</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
+        <p>目標を失って見つけた、<br />「人のために」という生き方。</p>
+      </PageHero>
 
 {/* スピーカー紹介 */}
 <section className="px-6 py-24 bg-stone-50">
@@ -180,6 +168,6 @@ return (
         </div>
       </section>
 
-</main>
+</article>
 );
 }

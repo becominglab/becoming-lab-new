@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/content/event-schema";
@@ -11,15 +12,15 @@ export default function ServicePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "サービス", path: "/service" }])} />
-      <section className="pt-32 pb-12">
-        <div className="max-w-2xl mx-auto px-8">
-          <p className="text-xs tracking-widest text-gray-400 mb-4">SERVICE</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Service</h1>
-          <p className="text-lg text-gray-600">必要なタイミングで、必要な深さへ。</p>
-        </div>
-      </section>
+      <PageHero
+        scene="tea"
+        label="Service"
+        title="サービス"
+      >
+        <p>必要なタイミングで、必要な深さへ。</p>
+      </PageHero>
 
-      <section className="pb-16">
+      <section className="bc-opening">
         <div className="max-w-2xl mx-auto px-8">
           <div className="space-y-4 text-gray-600 leading-relaxed">
             <p>「道」の集まりは、誰でも来られる場所です。そこで足りないと感じたときに、もう少し深いところへ進む道があります。</p>
@@ -29,7 +30,7 @@ export default function ServicePage() {
       </section>
 
       <section className="pb-20">
-        <div className="max-w-2xl mx-auto px-8 space-y-16">
+        <div className="bc-services bc-wrap">
 
           <div>
             <p className="text-xs tracking-widest text-gray-400 mb-3">01　一人で向き合う</p>
@@ -42,9 +43,7 @@ export default function ServicePage() {
               <li className="flex items-start gap-2"><span className="text-stone-400 mt-1">・</span>判断に確信を持つ</li>
               <li className="flex items-start gap-2"><span className="text-stone-400 mt-1">・</span>在り方を整える</li>
             </ul>
-            <Link href="/session" className="text-sm hover:opacity-70 transition-opacity" style={{ color: "#1B6B7A" }}>
-              ▶ セッション詳細・ご予約
-            </Link>
+            <a href="/session" className="bc-inline-link">セッション詳細・ご予約 →</a>
           </div>
 
           <div className="pt-16 border-t border-stone-200">

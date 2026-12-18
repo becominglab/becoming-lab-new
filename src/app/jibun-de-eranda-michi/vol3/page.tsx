@@ -1,4 +1,5 @@
 // src/app/jibun-de-eranda-michi/vol3/page.tsx
+import PageHero from "@/components/PageHero";
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { eventJsonLd, breadcrumbJsonLd } from '@/content/event-schema';
@@ -12,31 +13,19 @@ const APPLY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf0rBBxobYHw1AMAYTAI
 
 export default function JibunVol3() {
   return (
-    <main className="min-h-screen bg-white text-stone-900">
+    <article className="bc-event">
       <JsonLd data={eventJsonLd(3)} />
       <JsonLd data={breadcrumbJsonLd([{ name: '自分で選んだ道', path: '/jibun-de-eranda-michi' }, { name: 'vol.3 山崎満広', path: '/jibun-de-eranda-michi/vol3' }])} />
 
       {/* ヒーローセクション */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-            「自分で選んだ道」 vol.3
-          </span>
-          <h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-            なぜ彼は、<br />
-            <span className="font-normal">アメリカで道を切り拓けたのか</span>
-          </h1>
-          <p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-            単身でアメリカへ渡り、キャリアを築いてきた男。<br />
-            その裏にあった葛藤と選択。<br />
-            挑戦し続ける&ldquo;本当の理由&rdquo;に迫る。
-          </p>
-        </div>
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-        </div>
-      </section>
+      <PageHero
+        scene="tokyo"
+        label="自分で選んだ道　vol.03"
+        title={<>なぜ彼は、<br />アメリカで道を切り拓けたのか</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
+        <p>単身でアメリカへ渡り、キャリアを築いてきた男。<br />その裏にあった葛藤と選択。<br />挑戦し続ける&ldquo;本当の理由&rdquo;に迫る。</p>
+      </PageHero>
 
       {/* スピーカー紹介 */}
       <section className="px-6 py-24 bg-stone-50">
@@ -148,6 +137,6 @@ export default function JibunVol3() {
         </div>
       </section>
 
-    </main>
+    </article>
   );
 }

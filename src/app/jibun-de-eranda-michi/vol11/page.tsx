@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,23 +32,23 @@ function ApplyLink() {
 
 export default function Vol11Page() {
   return (
-    <main className="min-h-screen bg-white text-stone-900">
+    <article className="bc-event">
       <JsonLd data={eventJsonLd(11)} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "自分で選んだ道", path: "/jibun-de-eranda-michi" },
         { name: "vol.11 仲川よしの", path: event.href! },
       ])} />
-      <header className="px-6 pt-40 pb-20 text-center bg-gradient-to-b from-[#f7f4ef] to-white text-[#193348]">
-        <p className="text-xs tracking-[0.2em] mb-8">「自分で選んだ道」 vol.11</p>
-        <h1 className="text-[clamp(1.25rem,6.3vw,3rem)] font-light leading-relaxed tracking-tight mb-8">
-          その人にしか伝えられない<br />
-          <span className="font-normal">言葉を見つける</span>
-        </h1>
+      <PageHero
+        scene="journal"
+        label="自分で選んだ道　vol.11"
+        title={<>その人にしか伝えられない<br />言葉を見つける</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
         <p className="text-xl mb-2">仲川 よしのさん</p>
         <p className="text-sm mb-7">出版プロデューサー・執筆家</p>
         <p>2027年1月21日（木）{event.time}<br />{event.venue}</p>
         <ApplyLink />
-      </header>
+      </PageHero>
 
       <section className="px-6 py-20 bg-stone-50">
         <div className="max-w-2xl mx-auto">
@@ -99,6 +100,6 @@ export default function Vol11Page() {
           </div>
         </div>
       </section>
-    </main>
+    </article>
   );
 }

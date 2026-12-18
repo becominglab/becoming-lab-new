@@ -3,6 +3,7 @@ export const metadata = {
   description: "誰かの選択が、あなたの問いになる。月1回開催のトークイベントシリーズ。東京・神田錦町、becoming lab。",
 };
 
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { seriesJsonLd, breadcrumbJsonLd } from "@/content/event-schema";
@@ -48,12 +49,18 @@ export default function KataribePage() {
       <JsonLd data={seriesJsonLd} />
       <JsonLd data={faqJsonLd} />
       <JsonLd data={breadcrumbJsonLd([{ name: "自分で選んだ道", path: "/jibun-de-eranda-michi" }])} />
-      <section className="pt-32 pb-12">
-        <div className="max-w-2xl mx-auto px-8">
-          <p className="text-xs tracking-widest text-gray-400 mb-4">自分で選んだ道</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">自分で選んだ道</h1>
-        </div>
-      </section>
+      <PageHero
+        scene="talk"
+        label="Talk Event"
+        title="自分で選んだ道"
+      >
+        <p>月に一度、一人のスピーカーが人生の途中を語ります。</p>
+        {upcoming?.href && (
+          <Link className="bc-next" href={upcoming.href}>
+            次回 vol.{upcoming.vol}　{upcoming.guest}さんの回を見る →
+          </Link>
+        )}
+      </PageHero>
 
       <section className="pb-20">
         <div className="max-w-2xl mx-auto px-8">
@@ -61,7 +68,6 @@ export default function KataribePage() {
             <h2 className="text-xl font-bold text-gray-900 mb-6">自分で選んだ道とは</h2>
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>「自分で選んだ道」は、becoming lab が東京・神田錦町で月に一度ひらくトークイベントです。</p>
-              <p>月に一度、一人のスピーカーが人生の途中を語ります。</p>
               <p>成功談ではありません。未完成のままの物語です。</p>
             </div>
           </div>
@@ -144,11 +150,8 @@ export default function KataribePage() {
       <section className="py-16 bg-[#1B6B7A] text-white">
         <div className="max-w-2xl mx-auto px-8 space-y-4">
           <p className="text-sm opacity-80 mb-6">参加した仲間と、ここで続けよう</p>
-          <Link href="/jibun-de-eranda-michi/join?vol=2" className="block w-full py-3 bg-white text-[#1B6B7A] text-center font-medium rounded-lg hover:opacity-90 transition-opacity">
-            → SNSで仲間と繋がる（vol.2参加者向け）
-          </Link>
-          <Link href="/jibun-de-eranda-michi/join?vol=1" className="block hover:opacity-70 transition-opacity text-sm">
-            → vol.1参加者はこちら
+          <Link href="/sns/circles" className="inline-block px-8 py-3 bg-white text-[#146b74] text-sm">
+            SNSのサークル一覧を見る →
           </Link>
           <Link href="/contact" className="block hover:opacity-70 transition-opacity text-sm">
             → 開催情報を受け取る

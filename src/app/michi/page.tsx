@@ -1,3 +1,5 @@
+import PageHero from "@/components/PageHero";
+import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/content/event-schema";
@@ -17,29 +19,17 @@ export const metadata = {
   },
 };
 
-const branches = [
-  {
-    href: "/michi/au",
-    title: "その道で、会う",
-    body: "毎月一度、皇居に集まります。走っても、歩いても、懇親会だけでも。",
-  },
-];
-
 export default function MichiPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "道", path: "/michi" }])} />
-      <section className="pt-32 pb-12">
-        <div className="max-w-2xl mx-auto px-8">
-          <p className="text-xs tracking-widest text-gray-400 mb-4">MICHI</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">道</h1>
-          <div className="space-y-4 text-gray-600 leading-relaxed">
-            <p>自分で選んだ道は、一人で歩くものだと思っていました。</p>
-            <p>でも、同じ道を歩いている人が、います。</p>
-            <p className="pt-2 text-gray-500">聴く。会う。becoming lab の、いくつかの道です。</p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        scene="tokyo"
+        label="Activities"
+        title="活動一覧"
+      >
+        <p>自分で選んだ道は、<span className="inline-block">一人で歩くものだと</span><span className="inline-block">思っていました。</span><br className="bc-break" />でも、<span className="inline-block">同じ道を歩いている人が、います。</span></p>
+      </PageHero>
 
       {upcoming.length > 0 && (
         <section className="pb-16">
@@ -65,34 +55,30 @@ export default function MichiPage() {
         </section>
       )}
 
-      <section className="pb-16">
-        <div className="max-w-2xl mx-auto px-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">自分で選んだ道</h2>
-          <div className="space-y-4 text-gray-600 leading-relaxed mb-6">
-            <p>月に一度、一人のスピーカーが人生の途中を語ります。</p>
-            <p>成功談ではなく、未完成のままの物語を。ここから、すべての道が始まりました。</p>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/jibun-de-eranda-michi" className="text-sm hover:opacity-70 transition-opacity" style={{ color: "#1B6B7A" }}>
-              詳しく見る →
+      <section className="bc-wrap bc-activities">
+        <h2>聴く。会う。<span>becoming lab の、いくつかの道です。</span></h2>
+        <div className="bc-pair">
+          <article>
+            <Link href="/jibun-de-eranda-michi">
+              <Image src="/images/pages/talk.webp" alt="" width={1600} height={680} unoptimized />
+              <p className="bc-overline">01　Talk Event</p>
+              <h3>自分で選んだ道</h3>
             </Link>
-            <Link href="/jibun-de-eranda-michi/archive" className="text-sm hover:opacity-70 transition-opacity" style={{ color: "#1B6B7A" }}>
-              過去の物語を読む →
+            <p>月に一度、一人のスピーカーが人生の途中を語ります。成功談ではなく、未完成のままの物語を。ここから、すべての道が始まりました。</p>
+            <div className="flex flex-wrap gap-6">
+              <Link href="/jibun-de-eranda-michi" className="bc-inline-link">詳しく見る →</Link>
+              <Link href="/jibun-de-eranda-michi/archive" className="bc-inline-link">過去の物語を読む →</Link>
+            </div>
+          </article>
+          <article>
+            <Link href="/michi/au">
+              <Image src="/images/home/tokyo.webp" alt="" width={1600} height={900} unoptimized />
+              <p className="bc-overline">02　Running &amp; Walking</p>
+              <h3>その道で、会う</h3>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-16">
-        <div className="max-w-2xl mx-auto px-8">
-          <div className="space-y-8">
-            {branches.map((b) => (
-              <Link key={b.href} href={b.href} className="block border-l-2 border-stone-200 pl-6 hover:border-[#1B6B7A] transition-colors">
-                <h3 className="font-bold text-gray-900 mb-2">{b.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{b.body}</p>
-              </Link>
-            ))}
-          </div>
+            <p>毎月一度、皇居に集まります。走っても、歩いても、懇親会だけでも。</p>
+            <Link href="/michi/au" className="bc-inline-link">詳しく見る →</Link>
+          </article>
         </div>
       </section>
 

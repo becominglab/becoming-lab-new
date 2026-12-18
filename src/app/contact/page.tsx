@@ -1,5 +1,6 @@
 "use client";
 
+import PageHero from "@/components/PageHero";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -24,10 +25,11 @@ export default function ContactPage() {
       
       if (response.ok) {
         setSubmitted(true);
+        window.scrollTo({ top: 0, behavior: "instant" });
       } else {
         alert("送信に失敗しました。もう一度お試しください。");
       }
-    } catch (error) {
+    } catch {
       alert("送信に失敗しました。もう一度お試しください。");
     } finally {
       setLoading(false);
@@ -36,7 +38,7 @@ export default function ContactPage() {
 
   if (submitted) {
     return (
-      <section className="pt-32 pb-24">
+      <section className="bc-complete">
         <div className="max-w-2xl mx-auto px-8 text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-6">送信しました</h1>
           <p className="text-gray-600">ご連絡ありがとうございます。近日中にお返事いたします。</p>
@@ -48,21 +50,18 @@ export default function ContactPage() {
   return (
     <>
       {/* ヘッダー */}
-      <section className="pt-32 pb-12">
-        <div className="max-w-2xl mx-auto px-8">
-          <p className="text-xs tracking-widest text-gray-400 mb-4">CONTACT</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Contact</h1>
-          <p className="text-gray-500 mb-4">申し込みではありません。対話の入口です。</p>
-          <p className="text-sm text-gray-500 leading-relaxed">
-            イベントへの参加は、下の「興味のあること」を選んで、
-            メッセージ欄に「行きます」と一言いただくだけで構いません。
-          </p>
-        </div>
-      </section>
+      <PageHero
+        scene="tea"
+        label="Contact"
+        title="お問い合わせ"
+      >
+        <p>申し込みではありません。対話の入口です。</p>
+      </PageHero>
 
       {/* フォーム */}
       <section className="pb-20">
         <div className="max-w-2xl mx-auto px-8">
+          <p className="bc-form-note">イベントへの参加は、下の「興味のあること」を選んで、メッセージ欄に「行きます」と一言いただくだけで構いません。</p>
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* お名前 */}
             <div>
@@ -95,7 +94,7 @@ export default function ContactPage() {
             {/* 興味のあること */}
             <div>
               <p className="block text-sm font-medium text-gray-700 mb-3">興味のあること</p>
-              <div className="space-y-2">
+              <div className="bc-interests">
                 <label className="flex items-center gap-3 text-gray-600">
                   <input type="checkbox" name="interest" value="自分で選んだ道" className="w-4 h-4" />
                   自分で選んだ道
@@ -141,7 +140,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-[#1B6B7A] text-white px-8 py-3 hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full text-white hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 {loading ? "送信中..." : "送信する"}
               </button>

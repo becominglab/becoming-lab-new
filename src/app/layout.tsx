@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import "@/styles/becoming.css";
+import "@/styles/site.css";
 import ConditionalShell from "@/components/ConditionalShell";
 
 export const metadata: Metadata = {

@@ -1,5 +1,6 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 
@@ -10,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function KamiottoPage() {
   const problems = [
-    { emoji: "😔", text: "何をしても妻に怒られる、正解がわからない" },
-    { emoji: "😞", text: "家事育児を頑張っているのに認めてもらえない" },
-    { emoji: "😣", text: "話すと雰囲気が悪くなるので、黙ってしまう" },
-    { emoji: "😰", text: "仕事も家庭も頑張っているのに報われない" },
-    { emoji: "😢", text: "子どもに尊敬される父親になりたいのに…" },
-    { emoji: "😥", text: "家庭での居場所がない気がする" },
+    { text: "何をしても妻に怒られる、正解がわからない" },
+    { text: "家事育児を頑張っているのに認めてもらえない" },
+    { text: "話すと雰囲気が悪くなるので、黙ってしまう" },
+    { text: "仕事も家庭も頑張っているのに報われない" },
+    { text: "子どもに尊敬される父親になりたいのに…" },
+    { text: "家庭での居場所がない気がする" },
   ];
 
   const principles = [
@@ -106,59 +107,22 @@ export default function KamiottoPage() {
     <>
       <JsonLd data={faqJsonLd} />
       {/* Hero Section */}
-      <section className="min-h-[80vh] flex items-center relative overflow-hidden bg-gradient-to-br from-primary via-secondary to-primary">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-20 w-64 h-64 bg-accent rounded-full blur-3xl"></div>
+      <PageHero
+        scene="tea"
+        label="Relationship Design Program"
+        title="神夫養成講座"
+      >
+        <p>夫婦関係から、人生全体を整え直す</p>
+        <div className="flex flex-wrap gap-x-8">
+          <a className="bc-next" href="#seminar">体験セミナーに申し込む ↓</a>
+          <a className="bc-next" href="#program">プログラム詳細 ↓</a>
         </div>
-        <div className="max-w-6xl mx-auto px-6 py-20 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="text-white">
-              <p className="text-sm tracking-widest text-white/60 mb-4">
-                RELATIONSHIP DESIGN PROGRAM
-              </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-black leading-tight mb-6">
-                神夫養成講座
-              </h1>
-              <p className="text-xl md:text-2xl text-white/80 mb-8 leading-relaxed">
-                夫婦関係から、
-                <br />
-                人生全体を整え直す
-              </p>
-              <p className="text-white/70 mb-8 leading-relaxed">
-                「良い夫になる方法」を教える講座ではありません。
-                <br />
-                家庭という最も影響力の大きい関係性から、
-                <br />
-                人生全体を整え直すプログラムです。
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="#seminar"
-                  className="bg-accent text-white px-8 py-4 rounded-full font-medium hover:bg-accent/90 transition-all text-center"
-                >
-                  体験セミナーに申し込む
-                </Link>
-                <Link
-                  href="#program"
-                  className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-all text-center"
-                >
-                  プログラム詳細
-                </Link>
-              </div>
-            </div>
-            <div className="hidden md:block">
-              <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
-                <div className="text-center text-white">
-                  <p className="text-6xl mb-4">👨‍👩‍👧‍👦</p>
-                  <p className="text-lg font-medium mb-2">家庭の幸福度 = 人生の幸福度</p>
-                  <p className="text-sm text-white/60">
-                    仕事・子育て・健康すべてが家庭の安心から生まれる
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+      </PageHero>
+      <section className="bc-opening">
+        <div className="max-w-2xl mx-auto px-8">
+          <p>「良い夫になる方法」を教える講座ではありません。家庭という最も影響力の大きい関係性から、人生全体を整え直すプログラムです。</p>
+          <p>家庭の幸福度 = 人生の幸福度</p>
+          <p>仕事・子育て・健康すべてが家庭の安心から生まれる</p>
         </div>
       </section>
 
@@ -175,9 +139,9 @@ export default function KamiottoPage() {
             {problems.map((item, i) => (
               <div
                 key={i}
-                className="bg-white p-6 rounded-2xl border border-gray-100 flex items-start gap-4"
+                className="bg-white p-6 rounded-sm border border-gray-100 flex items-start gap-4"
               >
-                <span className="text-2xl">{item.emoji}</span>
+                <span className="bc-line-num">{String(i + 1).padStart(2, "0")}</span>
                 <p className="text-gray-700">{item.text}</p>
               </div>
             ))}
@@ -208,7 +172,7 @@ export default function KamiottoPage() {
             {principles.map((item, i) => (
               <div
                 key={i}
-                className="bg-gradient-to-r from-primary/5 to-transparent p-8 rounded-2xl border-l-4 border-primary"
+                className="bg-stone-50 p-8 border-l border-primary"
               >
                 <div className="flex items-start gap-6">
                   <span className="text-4xl font-display font-black text-primary/20">
@@ -239,7 +203,7 @@ export default function KamiottoPage() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {curriculum.map((item, i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl border border-gray-100">
+              <div key={i} className="bg-white p-6 rounded-sm border border-gray-100">
                 <div className="bg-primary/10 text-primary text-sm font-bold px-3 py-1 rounded-full inline-block mb-4">
                   {item.quarter}
                 </div>
@@ -268,7 +232,7 @@ export default function KamiottoPage() {
             <br />
             無理な勧誘は一切ありません。
           </p>
-          <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 mb-8 border border-white/20 max-w-md mx-auto">
+          <div className="bg-white/10 backdrop-blur-sm rounded-sm p-8 mb-8 border border-white/20 max-w-md mx-auto">
             <p className="text-3xl font-bold mb-2">体験セミナー</p>
             <p className="text-5xl font-black mb-2">
               ¥5,000<span className="text-lg font-normal">（税込）</span>
@@ -296,7 +260,7 @@ export default function KamiottoPage() {
           </div>
           <div className="space-y-6">
             {faqs.map((item, i) => (
-              <details key={i} className="group bg-gray-50 rounded-2xl">
+              <details key={i} className="group bg-gray-50 rounded-sm">
                 <summary className="p-6 cursor-pointer flex items-center justify-between font-medium text-primary">
                   {item.q}
                   <ChevronDown className="w-5 h-5 transition-transform group-open:rotate-180" />

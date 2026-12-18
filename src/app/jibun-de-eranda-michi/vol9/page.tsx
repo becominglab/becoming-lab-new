@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,7 +34,7 @@ const forYou = [
 
 export default function Vol9Page() {
   return (
-    <main className="min-h-screen bg-white text-stone-900">
+    <article className="bc-event">
       <JsonLd data={eventJsonLd(9)} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -43,27 +44,14 @@ export default function Vol9Page() {
       />
 
       {/* Hero */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-            「自分で選んだ道」 vol.9
-          </span>
-          <h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-            同じ絵を見ているのに、
-            <br />
-            <span className="font-normal">見えているものが違う？</span>
-          </h1>
-          <p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-            アートに触れたとき、
-            <br />
-            あなたの新しい扉が開く。
-          </p>
-        </div>
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-        </div>
-      </section>
+      <PageHero
+        scene="journal"
+        label="自分で選んだ道　vol.09"
+        title={<>同じ絵を見ているのに、<br />見えているものが違う？</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
+        <p>アートに触れたとき、<br />あなたの新しい扉が開く。</p>
+      </PageHero>
 
       {/* Speaker */}
       <section className="px-6 py-24 bg-stone-50">
@@ -272,6 +260,6 @@ export default function Vol9Page() {
           </div>
         </div>
       </section>
-    </main>
+    </article>
   );
 }

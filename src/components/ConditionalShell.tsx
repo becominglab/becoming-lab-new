@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 
-const STANDALONE_PREFIXES = ["/s/", "/mm", "/body", "/sns"];
+const STANDALONE_PREFIXES = ["/s/", "/mm", "/body", "/sns", "/sales-navigator"];
 
 export default function ConditionalShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,10 +14,13 @@ export default function ConditionalShell({ children }: { children: React.ReactNo
     return <main>{children}</main>;
   }
 
+  const account = pathname.startsWith("/mypage");
+  const pageClass = pathname === "/" ? undefined : account ? "bc-account" : "bc-page";
+
   return (
     <>
-      <Header home={pathname === "/"} />
-      <main className={pathname === "/" ? undefined : "pt-16"}>{children}</main>
+      <Header pathname={pathname} />
+      <main className={pageClass}>{children}</main>
       <Footer />
     </>
   );

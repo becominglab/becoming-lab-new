@@ -106,7 +106,7 @@ function LoginForm() {
 
   return (
     <>
-      <section className="pt-32 pb-8">
+      <section className="bc-login">
         <div className="max-w-md mx-auto px-8">
           <p className="text-xs tracking-[0.3em] text-stone-400 mb-4">
             {mode === "magic" ? "MAGIC LINK" : mode === "login" ? "LOGIN" : "SIGN UP"}

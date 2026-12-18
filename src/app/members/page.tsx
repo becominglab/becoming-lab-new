@@ -1,7 +1,7 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { events, formatDate, nextEvent } from "@/content/events";
-import "@/styles/becoming.css";
 import JsonLd from '@/components/JsonLd';
 import { speakersJsonLd } from '@/content/event-schema';
 
@@ -20,21 +20,6 @@ export const metadata = {
   },
 };
 
-const rings = (cx: number, cy: number, count: number, step: number) =>
-  Array.from({ length: count }, (_, i) => (
-    <circle
-      key={i}
-      cx={cx}
-      cy={cy}
-      r={step * (i + 1)}
-      fill="none"
-      stroke="var(--bc-mist)"
-      strokeWidth="1"
-      opacity={Math.max(0.1, 0.9 - i * 0.13)}
-      style={{ animationDelay: `${i * 70}ms` }}
-    />
-  ));
-
 const gifts = [
   { title: "人生が整理される", body: "話すために振り返ると、点だった出来事が、線になって見えてきます。" },
   { title: "経験が意味に変わる", body: "自分では失敗だと思っていたことが、聴いた人の一歩になることがあります。" },
@@ -48,28 +33,20 @@ export default function MembersPage() {
   return (
     <div className="bc">
       <JsonLd data={speakersJsonLd} />
-      <section className="bc-hero bc-hero-sub">
-        <svg
-          className="bc-hero-rings"
-          viewBox="0 0 680 300"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          {rings(600, 150, 6, 46)}
-        </svg>
-        <div className="bc-wrap bc-hero-inner">
-          <p className="bc-eyebrow">SPEAKERS</p>
-          <h1>語った人たち</h1>
-          <p className="bc-voice">完成した人ではありません。途中のまま話してくれた人たちです。</p>
-        </div>
-      </section>
+      <PageHero
+        scene="talk"
+        label="Speakers"
+        title="語った人たち"
+      >
+        <p>完成した人ではありません。<br />途中のまま話してくれた人たちです。</p>
+      </PageHero>
 
       <section className="bc-wrap bc-block">
         <div className="bc-speakers">
-          {speakers.map((e, i) => {
+          {speakers.map((e) => {
             const upcoming = e.vol === next?.vol;
             return (
-              <Reveal key={e.vol} delay={i * 90}>
+              <Reveal key={e.vol}>
                 <div className="bc-speaker">
                   <div className="bc-speaker-meta">
                     <span className="bc-speaker-vol">

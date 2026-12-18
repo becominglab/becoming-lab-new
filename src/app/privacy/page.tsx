@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <section className="pt-32 pb-24">
-      <div className="max-w-3xl mx-auto px-6">
-        <div className="text-center mb-12">
+    <section className="bc-reading bc-policy">
+      <div className="mx-auto">
+        <div className="bc-policy-title">
           <p className="text-sm tracking-widest text-accent mb-4">PRIVACY POLICY</p>
           <h1 className="text-4xl md:text-5xl font-display font-black text-primary">
             プライバシーポリシー

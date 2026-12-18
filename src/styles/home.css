@@ -74,46 +74,6 @@
 .bc-action:hover { background: #104e58; }
 .bc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px; }
 
-/* The navigation overlays the first photograph until the page scrolls. */
-.bc-home-header {
-  background: #fffffff5;
-  color: var(--bc-deep);
-  box-shadow: 0 1px 0 #17353412;
-  transition: background .3s, color .3s, box-shadow .3s;
-}
-
-.bc-home-header[data-overlay="true"] {
-  color: white;
-  background: transparent;
-  box-shadow: none;
-  text-shadow: 0 1px 6px #091c2e80;
-}
-
-.bc-home-header nav {
-  max-width: 1800px;
-  padding: 0 5%;
-  height: 72px;
-  transition: height .3s;
-}
-
-.bc-home-header[data-overlay="true"] nav { height: clamp(84px, 7.2vw, 108px); }
-.bc-home-header nav img { width: clamp(160px, 15vw, 224px); height: auto; margin-left: -6.7%; }
-.bc-home-header[data-overlay="true"] img { filter: brightness(0) invert(1); }
-.bc-home-header nav ul { gap: clamp(20px, 2.6vw, 44px); }
-.bc-home-header nav :is(a, button) { color: inherit; }
-.bc-home-header nav li { font-size: 13px; letter-spacing: .09em; }
-.bc-home-header nav li a:hover { opacity: .72; }
-.bc-home-header nav li:last-child :is(a, button) {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
-  padding: 11px 22px;
-  font-size: 13px;
-  border: 1px solid;
-  border-radius: 99px;
-}
-
 /* Cover */
 .bc-cover {
   min-height: clamp(560px, 79svh, 990px);
@@ -237,16 +197,9 @@
   .bc-notice-inner { display: grid; grid-template-columns: auto 1fr; gap: 16px 28px; }
   .bc-notice-story { padding-left: 0; border: 0; }
   .bc-notice-inner .bc-actions { grid-column: 2; }
-  .bc-home-header nav { padding-inline: 4%; }
-  .bc-home-header nav ul { gap: 1.9vw; }
-  .bc-home-header nav li { font-size: 12px; }
-  .bc-home-header nav li:last-child :is(a, button) { padding: 10px 14px; }
 }
 
 @media (max-width: 767px) {
-  .bc-home-header nav, .bc-home-header[data-overlay="true"] nav { height: 70px; padding-inline: 6%; }
-  .bc-home-header nav img { width: 156px; }
-  .bc-home-header nav > button { padding: 10px; margin-right: -10px; }
   .bc-cover { min-height: clamp(540px, 76svh, 740px); align-items: flex-start; }
   .bc-cover-copy { width: 86%; padding: clamp(120px, 18svh, 185px) 0 180px; }
   .bc-cover h1 { font-size: clamp(27px, 8.45vw, 48px); line-height: 1.65; letter-spacing: .08em; }
@@ -440,9 +393,4 @@
   .bc-join h2 { font-size: min(6.3vw, 32px); }
   .bc-flyer { width: min(100%, 336px); align-self: center; }
   .bc-contact { flex-wrap: wrap; gap: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:has(.bc-home) { scroll-behavior: auto; }
-  .bc-home-header, .bc-home-header * { transition: none; }
 }

@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 
 export const metadata = {
@@ -9,16 +10,14 @@ export default function TachikawaMemberPage() {
   return (
     <>
       {/* ヘッダー */}
-      <section className="pt-32 pb-12 bg-stone-50">
-        <div className="max-w-2xl mx-auto px-8">
-          <Link href="/members" className="text-xs text-stone-400 hover:text-stone-600 transition-colors mb-6 block">
-            ← メンバー一覧に戻る
-          </Link>
-          <p className="text-xs tracking-widest text-gray-400 mb-4">COMMUNITY MEMBER</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">立川さん</h1>
-          <p className="text-sm text-stone-500">自分で選んだ道：猟師として生きる道</p>
-        </div>
-      </section>
+      <PageHero
+        scene="forest"
+        label="Community Member"
+        title="立川さん"
+        parent={{ href: "/members", label: "語った人たち" }}
+      >
+        <p>自分で選んだ道：猟師として生きる道</p>
+      </PageHero>
 
       <section className="pb-20">
         <div className="max-w-2xl mx-auto px-8 pt-16">

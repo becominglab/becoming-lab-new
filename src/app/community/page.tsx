@@ -1,9 +1,9 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/content/event-schema";
 import Reveal from "@/components/Reveal";
 import Cycle from "@/components/Cycle";
-import "@/styles/becoming.css";
 
 export const metadata = {
   title: "コミュニティ ｜ 東京・神田で人生を語り合う場",
@@ -19,21 +19,6 @@ export const metadata = {
     type: "website",
   },
 };
-
-const rings = (cx: number, cy: number, count: number, step: number) =>
-  Array.from({ length: count }, (_, i) => (
-    <circle
-      key={i}
-      cx={cx}
-      cy={cy}
-      r={step * (i + 1)}
-      fill="none"
-      stroke="var(--bc-mist)"
-      strokeWidth="1"
-      opacity={Math.max(0.1, 0.9 - i * 0.13)}
-      style={{ animationDelay: `${i * 70}ms` }}
-    />
-  ));
 
 const attitudes = [
   "自分の人生を自分で選ぼうとする人",
@@ -57,25 +42,13 @@ export default function CommunityPage() {
   return (
     <div className="bc">
       <JsonLd data={breadcrumbJsonLd([{ name: "コミュニティ", path: "/community" }])} />
-      <section className="bc-hero bc-hero-sub">
-        <svg
-          className="bc-hero-rings"
-          viewBox="0 0 680 300"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          {rings(600, 150, 6, 46)}
-        </svg>
-        <div className="bc-wrap bc-hero-inner">
-          <p className="bc-eyebrow">COMMUNITY</p>
-          <h1>
-            語りが、
-            <br />
-            日常へと続いていく。
-          </h1>
-          <p className="bc-voice">一人で始めたことが、いつのまにか続いている。</p>
-        </div>
-      </section>
+      <PageHero
+        scene="talk"
+        label="Community"
+        title={<>語りが、<br />日常へと続いていく。</>}
+      >
+        <p>一人で始めたことが、いつのまにか続いている。</p>
+      </PageHero>
 
       <section className="bc-wrap bc-block">
         <Reveal>

@@ -56,7 +56,7 @@ export default async function NoteArticlePage({ params }: any) {
   const guide = a.local ? findGuide(relatedGuideSlug[a.key] ?? "") : null;
 
   return (
-    <article className="mx-auto max-w-[42rem] px-6 pt-32 pb-28">
+    <article className="bc-reading">
       <JsonLd data={articleJsonLd(a)} />
       <JsonLd data={articleBreadcrumbJsonLd(a)} />
       <Link

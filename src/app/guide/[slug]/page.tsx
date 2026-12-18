@@ -135,7 +135,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!g) notFound();
 
   return (
-    <article className="mx-auto max-w-[42rem] px-6 pt-32 pb-28">
+    <article className="bc-reading">
       <JsonLd data={guideJsonLd(g)} />
       <JsonLd data={guideFaqJsonLd(g)} />
       <JsonLd data={guideBreadcrumbJsonLd(g)} />

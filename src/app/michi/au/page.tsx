@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { upcoming } from "@/content/michi";
@@ -52,13 +53,14 @@ export default function AuPage() {
     <>
       {/* 日程が決まっているときだけ Event として出す */}
       {next?.date && <JsonLd data={event} />}
-      <section className="pt-32 pb-12">
-        <div className="max-w-2xl mx-auto px-8">
-          <p className="text-xs tracking-widest text-gray-400 mb-4">MICHI</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">その道で、会う</h1>
-          <p className="text-lg text-gray-600">毎月一度、皇居に集まります。</p>
-        </div>
-      </section>
+      <PageHero
+        scene="tokyo"
+        label="Running & Walking"
+        title="その道で、会う"
+        parent={{ href: "/michi", label: "活動一覧" }}
+      >
+        <p>毎月一度、皇居に集まります。</p>
+      </PageHero>
 
       <section className="pb-16">
         <div className="max-w-2xl mx-auto px-8">

@@ -55,52 +55,6 @@
   margin: 0 0 18px;
 }
 
-/* --- header ------------------------------------------------------------- */
-
-.bc-header {
-  border-bottom: 1px solid var(--bc-line-soft);
-  position: sticky;
-  top: 0;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  z-index: 20;
-}
-
-.bc-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 60px;
-  gap: 16px;
-}
-
-.bc-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--bc-teal);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.01em;
-}
-
-.bc-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  font-size: 13px;
-}
-
-.bc-nav a {
-  color: var(--bc-body);
-  text-decoration: none;
-}
-
-.bc-nav a:hover {
-  color: var(--bc-teal);
-}
-
 .bc-btn {
   display: inline-block;
   background: var(--bc-teal);
@@ -122,75 +76,6 @@
   padding: 13px 34px;
   font-size: 15px;
   font-weight: 500;
-}
-
-/* --- hero --------------------------------------------------------------- */
-
-.bc-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 108px 0 96px;
-}
-
-.bc-hero-rings {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.bc-hero-rings circle {
-  transform-origin: 606px 160px;
-  animation: bc-ring-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes bc-ring-in {
-  from {
-    transform: scale(0.86);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.bc-hero-inner {
-  position: relative;
-  max-width: 460px;
-}
-
-.bc-hero h1 {
-  font-size: clamp(28px, 4.4vw, 40px);
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-  margin: 0 0 24px;
-}
-
-.bc-hero p {
-  font-size: clamp(16px, 2vw, 19px);
-  line-height: 1.9;
-  color: var(--bc-teal);
-  margin: 0;
-}
-
-.bc-triad {
-  padding-bottom: 64px;
-}
-
-.bc-triad-rule {
-  width: 40px;
-  height: 1px;
-  background: var(--bc-teal);
-  opacity: 0.5;
-  margin-bottom: 26px;
-}
-
-.bc-triad p {
-  margin: 0;
-  font-size: clamp(17px, 2.4vw, 21px);
-  letter-spacing: 0.26em;
 }
 
 /* --- timeline ----------------------------------------------------------- */
@@ -441,24 +326,15 @@
 
 /* --- reveal & sub pages -------------------------------------------------- */
 
-.bc-reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .bc-reveal-in {
+    animation: bc-appear 520ms ease-out;
+  }
 
-.bc-reveal-in {
-  opacity: 1;
-  transform: none;
-}
-
-.bc-hero-sub {
-  padding: 96px 0 72px;
-}
-
-.bc-hero-sub h1 {
-  font-size: clamp(24px, 3.6vw, 34px);
+  @keyframes bc-appear {
+    from { transform: translateY(10px); }
+    to { transform: translateY(0); }
+  }
 }
 
 .bc-block {
@@ -661,11 +537,6 @@
 
 /* --- speakers ------------------------------------------------------------ */
 
-.bc-speakers {
-  display: flex;
-  flex-direction: column;
-}
-
 .bc-speaker {
   padding: 26px 0;
   border-bottom: 1px solid rgba(0, 108, 133, 0.12);
@@ -803,15 +674,6 @@
 @media (max-width: 720px) {
   :root {
     --bc-gutter: 20px;
-  }
-
-  .bc-nav a,
-  .bc-header .bc-nav > a:not(.bc-btn) {
-    display: none;
-  }
-
-  .bc-hero {
-    padding: 64px 0 56px;
   }
 
   /* 線は横スクロール。最小幅を確保して潰れを防ぐ */

@@ -25,16 +25,16 @@
     /* transparent logo — no filter needed */
   }
   :root {
-    --brand:       #006c85;
-    --brand-dark:  #005570;
-    --brand-light: #e6f3f6;
-    --brand-mid:   #cce6ec;
-    --dark:        #1a1a1a;
-    --mid:         #4a4a4a;
+    --brand:       #146b74;
+    --brand-dark:  #18343c;
+    --brand-light: #edf3f0;
+    --brand-mid:   #d6dfdc;
+    --dark:        #18343c;
+    --mid:         #415659;
     --light:       #888;
     --line:        #e0e0e0;
     --bg:          #ffffff;
-    --bg-off:      #f7fafa;
+    --bg-off:      #f8f8f4;
   }
 
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -94,26 +94,6 @@
     align-items: center;
     overflow: hidden;
     padding-top: 64px;
-  }
-
-  /* 右側の大きな装飾 */
-  .hero-bg-circle {
-    position: absolute;
-    right: -120px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle at center, var(--brand-light) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-bg-circle::after {
-    content: '';
-    position: absolute;
-    inset: 80px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,108,133,0.12);
   }
 
   .hero-inner {
@@ -892,6 +872,36 @@
     footer { padding: 48px 24px 32px; }
     .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   }
+
+  nav { height: 76px; padding-inline: 5%; transition: background .3s; }
+  nav:not(.scrolled) { background: transparent; backdrop-filter: none; border-color: transparent; }
+  nav:not(.scrolled) .nav-logo-img { filter: brightness(0) invert(1); }
+  nav:not(.scrolled) .nav-links a, .hero .btn-outline { color: #fff; border-color: currentColor; }
+  .nav-cta, .btn-primary, .btn-jicoo { border-radius: 99px; }
+  nav:not(.scrolled) .nav-cta { background: transparent; color: #fff; border: 1px solid; }
+  .hero {
+    min-height: min(860px, 94svh);
+    background: linear-gradient(90deg, #0a2531ce, #122d3c20), linear-gradient(#061b2999, transparent 42%), url('/images/pages/tea.webp') 60% 58%/cover;
+  }
+  .hero-inner { padding: 90px 0; width: 82%; max-width: 1230px; margin: auto; }
+  .hero-title, .hero-title strong, .hero-label, .hero-sub { color: white; }
+  .hero-title, .hero-title strong { font-weight: 500; letter-spacing: .07em; }
+  .hero-label::before { background: white; }
+  .hero .btn-primary { background: white; color: var(--brand); }
+  section[id] { scroll-margin-top: 76px; }
+  @media (max-width: 640px) {
+    .hero-inner { width: 87%; padding: 62px 0; }
+    .hero-sub { font-size: 14px; text-wrap: balance; }
+    .hero-btns { align-items: flex-start; flex-direction: column; gap: 24px; }
+    .hero-btns .btn-primary { padding-inline: 22px; }
+    .hero { background-position: 64% 55%; }
+    .nav-logo-img { height: auto; width: 39vw; }
+    .nav-cta { padding: 10px 14px; font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .hero-inner * { animation: none; opacity: 1; transform: none; transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -912,7 +922,6 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-bg-circle"></div>
   <div class="hero-inner">
     <span class="hero-label">becoming lab — 自分で選んだ道</span>
     <h1 class="hero-title">

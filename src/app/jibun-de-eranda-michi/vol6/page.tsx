@@ -1,4 +1,5 @@
 // src/app/jibun-de-eranda-michi/vol6/page.tsx
+import PageHero from "@/components/PageHero";
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { eventJsonLd, breadcrumbJsonLd } from '@/content/event-schema';
@@ -12,30 +13,19 @@ const APPLY_URL = 'https://forms.gle/SfqWabaM28FxUYbw8';
 
 export default function JibunVol6() {
 return (
-<main className="min-h-screen bg-white text-stone-900">
+<article className="bc-event">
       <JsonLd data={eventJsonLd(6)} />
       <JsonLd data={breadcrumbJsonLd([{ name: '自分で選んだ道', path: '/jibun-de-eranda-michi' }, { name: 'vol.6 亀田憲', path: '/jibun-de-eranda-michi/vol6' }])} />
 
 {/* ヒーローセクション */}
-<section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-<div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-<div className="relative z-10 max-w-3xl mx-auto text-center">
-<span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-「自分で選んだ道」 vol.6
-</span>
-<h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-人生カスタマイズ時代を、<br />
-<span className="font-normal">どう生きるのか</span>
-</h1>
-<p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-会社が敷いたレールも、「正解」とされる生き方も、もうどこにもない時代。<br />
-自分の価値観を軸に、自由に、しなやかに生きるヒントを一緒に探す。
-</p>
-</div>
-<div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-<div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-</div>
-</section>
+<PageHero
+        scene="coast"
+        label="自分で選んだ道　vol.06"
+        title={<>人生カスタマイズ時代を、<br />どう生きるのか</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
+        <p>会社が敷いたレールも、「正解」とされる生き方も、もうどこにもない時代。<br />自分の価値観を軸に、自由に、しなやかに生きるヒントを一緒に探す。</p>
+      </PageHero>
 
 {/* スピーカー紹介 */}
 <section className="px-6 py-24 bg-stone-50">
@@ -203,6 +193,6 @@ className="inline-flex items-center gap-2 px-8 py-4 bg-white text-stone-900 hove
 </div>
 </section>
 
-</main>
+</article>
 );
 }

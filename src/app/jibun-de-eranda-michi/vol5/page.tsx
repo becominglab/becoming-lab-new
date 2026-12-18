@@ -1,4 +1,5 @@
 // src/app/jibun-de-eranda-michi/vol5/page.tsx
+import PageHero from "@/components/PageHero";
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { eventJsonLd, breadcrumbJsonLd } from '@/content/event-schema';
@@ -12,31 +13,19 @@ const APPLY_URL = 'https://forms.gle/irNRHhRizpNSZXBAA';
 
 export default function JibunVol5() {
 return (
-<main className="min-h-screen bg-white text-stone-900">
+<article className="bc-event">
       <JsonLd data={eventJsonLd(5)} />
       <JsonLd data={breadcrumbJsonLd([{ name: '自分で選んだ道', path: '/jibun-de-eranda-michi' }, { name: 'vol.5 鬼木陽一', path: '/jibun-de-eranda-michi/vol5' }])} />
 
 {/* ヒーローセクション */}
-<section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-<div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-<div className="relative z-10 max-w-3xl mx-auto text-center">
-<span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-「自分で選んだ道」 vol.5
-</span>
-<h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-100億円の事業をつくった人が、<br />
-<span className="font-normal">それでも「何でもない自分」を、生きている</span>
-</h1>
-<p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-目立ちたいけれど、勇気も自信もなかった。<br />
-いつも「副」のつく人生を歩いてきた人が、<br />
-それでもたどりついた、ひとつのこたえ。
-</p>
-</div>
-<div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-<div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-</div>
-</section>
+<PageHero
+        scene="forest"
+        label="自分で選んだ道　vol.05"
+        title={<>100億円の事業を<span className="inline-block">つくった人が、</span><br />それでも<span className="inline-block">「何でもない自分」を、</span>生きている</>}
+        parent={{ href: "/jibun-de-eranda-michi", label: "自分で選んだ道について" }}
+      >
+        <p>目立ちたいけれど、勇気も自信もなかった。<br />いつも「副」のつく人生を歩いてきた人が、<br />それでもたどりついた、ひとつのこたえ。</p>
+      </PageHero>
 
 {/* スピーカー紹介 */}
 <section className="px-6 py-24 bg-stone-50">
@@ -154,6 +143,6 @@ className="inline-flex items-center gap-2 px-8 py-4 bg-white text-stone-900 hove
 </div>
 </section>
 
-</main>
+</article>
 );
 }
