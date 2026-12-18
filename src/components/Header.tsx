@@ -3,13 +3,22 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { Menu, X, LogOut } from "lucide-react";
+import { BookOpen, Menu, X, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-export default function Header() {
+export default function Header({ home = false }: { home?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState<{ email?: string } | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    if (!home) return;
+    const updateHeader = () => setScrolled(window.scrollY > 48);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, [home]);
 
   useEffect(() => {
     try {
@@ -31,8 +40,7 @@ export default function Header() {
 
       return () => subscription.unsubscribe();
     } catch {
-      // Supabase client initialization failed
-      setUser(null);
+      // Keep the initial signed-out state when Supabase is unavailable.
     }
   }, []);
 
@@ -48,17 +56,20 @@ export default function Header() {
   };
 
   const navItems = [
-    { href: "/concept", label: "Concept" },
-    { href: "/michi", label: "道" },
-    { href: "/community", label: "Community" },
+    { href: "/concept", label: home ? "私たちについて" : "Concept" },
+    { href: "/michi", label: home ? "活動一覧" : "道" },
+    { href: "/community", label: home ? "コミュニティ" : "Community" },
     { href: "/guide", label: "手引き" },
-    { href: "/service", label: "Service" },
+    { href: "/service", label: home ? "サービス" : "Service" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 ${home ? "bc-home-header" : "bg-white/95 backdrop-blur-sm border-b border-gray-100"}`}
+      data-overlay={home && !scrolled && !isOpen}
+    >
       <nav className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/">
+        <Link href="/" onClick={() => setIsOpen(false)}>
           <Image
             src="/images/logo.png"
             alt="becoming lab"
@@ -94,6 +105,7 @@ export default function Header() {
                 href="/blog"
                 className="px-4 py-2 bg-[#1B6B7A] text-white rounded hover:bg-[#155a67] transition-colors text-xs"
               >
+                {home && <BookOpen aria-hidden size={16} strokeWidth={1.6} />}
                 読みもの
               </Link>
             )}
@@ -104,6 +116,7 @@ export default function Header() {
           className="md:hidden text-gray-500"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="メニュー"
+          aria-expanded={isOpen}
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>

@@ -16,8 +16,8 @@ export default function ConditionalShell({ children }: { children: React.ReactNo
 
   return (
     <>
-      <Header />
-      <main className="pt-16">{children}</main>
+      <Header home={pathname === "/"} />
+      <main className={pathname === "/" ? undefined : "pt-16"}>{children}</main>
       <Footer />
     </>
   );

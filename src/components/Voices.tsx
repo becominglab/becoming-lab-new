@@ -1,47 +1,30 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
 import { voices } from '@/content/voices';
-
-const INTERVAL = 4500;
-const FADE = 550;
 
 export default function Voices() {
   const [index, setIndex] = useState(0);
-  const [fading, setFading] = useState(false);
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || voices.length < 2) return;
-
-    const timer = window.setInterval(() => {
-      setFading(true);
-      window.setTimeout(() => {
-        setIndex((i) => (i + 1) % voices.length);
-        setFading(false);
-      }, FADE);
-    }, INTERVAL);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
   const voice = voices[index];
+  if (!voice) return null;
 
   return (
-    <section className="bc-voices" aria-label="参加した方が持ち帰った言葉">
-      <div className="bc-wrap">
-        <h2 className="bc-eyebrow">その日、持ち帰ったもの</h2>
-        <p
-          className={`bc-voice bc-voice-text${fading ? ' bc-fade-out' : ''}`}
-          aria-live="polite"
-        >
-          {voice.text}
-        </p>
-        {voice.vol && (
-          <p className={`bc-voice-meta${fading ? ' bc-fade-out' : ''}`}>
-            vol.{voice.vol}
-          </p>
-        )}
+    <section className="bc-voices bc-wrap">
+      <p className="bc-label">Voices</p>
+      <h2>その日、持ち帰ったもの</h2>
+      <blockquote aria-live="polite" className="bc-voice">
+        {voice.text}
+        {voice.vol && <footer>vol.{voice.vol}</footer>}
+      </blockquote>
+      <div className="bc-controls">
+        <button type="button" aria-label="前の参加者の声" onClick={() => setIndex((index + voices.length - 1) % voices.length)}>
+          <ArrowLeft aria-hidden size={18} />
+        </button>
+        {index + 1} / {voices.length}
+        <button type="button" aria-label="次の参加者の声" onClick={() => setIndex((index + 1) % voices.length)}>
+          <ArrowRight aria-hidden size={18} />
+        </button>
       </div>
     </section>
   );

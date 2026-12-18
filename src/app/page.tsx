@@ -1,28 +1,16 @@
+import Image from 'next/image';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 import PastSpeakers from '@/components/PastSpeakers';
 import Voices from '@/components/Voices';
 import { formatDate, nextEvent } from '@/content/events';
-import '@/styles/becoming.css';
 import { faqJsonLd } from '@/content/event-schema';
+import '@/styles/becoming.css';
+import '@/styles/home.css';
 
 export const revalidate = 3600;
-
-const rings = (cx: number, cy: number, count: number, step: number) =>
-  Array.from({ length: count }, (_, i) => (
-    <circle
-      key={i}
-      cx={cx}
-      cy={cy}
-      r={step * (i + 1)}
-      fill="none"
-      stroke="var(--bc-mist)"
-      strokeWidth="1"
-      opacity={Math.max(0.1, 0.95 - i * 0.12)}
-      style={{ animationDelay: `${i * 70}ms` }}
-    />
-  ));
 
 const faqs = [
   {
@@ -88,6 +76,9 @@ const pillars = [
 
 export default function Home() {
   const next = nextEvent();
+  const weekday = next?.date && new Intl.DateTimeFormat('en-US', {
+    weekday: 'short', timeZone: 'Asia/Tokyo',
+  }).format(new Date(next.date));
 
   const org = {
     '@context': 'https://schema.org',
@@ -120,51 +111,81 @@ export default function Home() {
   };
 
   return (
-    <div className="bc">
+    <div className="bc bc-home">
       <JsonLd data={org} />
       <JsonLd data={site} />
       <JsonLd data={faqJsonLd} />
       <Hero />
+      <div id="discover">
+        {next?.date && (
+          <section className="bc-notice" aria-label="次回イベント">
+            <div className="bc-wrap bc-notice-inner">
+              <div className="bc-date">
+                <p className="bc-label">Next Event</p>
+                <time dateTime={next.date}>{formatDate(next.date)} <span>{weekday}</span></time>
+              </div>
+              <div className="bc-notice-story">
+                <p>自分で選んだ道　vol.{next.vol} <span>{next.guest}さん</span></p>
+                <h2><a href="#join">{next.theme}</a></h2>
+              </div>
+              <div className="bc-actions">
+                <a href="#join" className="bc-text-link">詳細を見る <ArrowDown aria-hidden size={16} /></a>
+                {next.applyUrl && (
+                  <a className="bc-action" href={next.applyUrl} target="_blank" rel="noreferrer">
+                    参加を申し込む <ArrowUpRight aria-hidden size={17} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="bc-wrap bc-about">
+          <p className="bc-label">About us</p>
+          <h2>会う、整う、更新する。</h2>
+          <p className="bc-intro">
+            becoming lab は、東京・神田錦町を拠点に、<wbr />
+            自分で選んだ道を語り合うコミュニティです。
+          </p>
+          <div className="bc-pillars">
+            {pillars.map((p) => (
+              <Link key={p.ja} className="bc-pillar" href={p.href}>
+                <svg viewBox="0 0 60 34" width="72" height="42" aria-hidden="true">
+                  {p.icon}
+                </svg>
+                <h3>{p.ja}</h3>
+                <p className="bc-pillar-en">{p.en}</p>
+                <p>{p.body}</p>
+                <ArrowRight aria-hidden size={20} strokeWidth={1.4} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+
       <PastSpeakers />
       <Voices />
 
-      <section className="bc-pillars" aria-label="becoming labの3つの柱">
-        {pillars.map((p) => (
-          <Link key={p.ja} className="bc-pillar" href={p.href}>
-            <svg viewBox="0 0 60 34" width="56" height="32" aria-hidden="true">
-              {p.icon}
-            </svg>
-            <h3>{p.ja}</h3>
-            <p className="bc-pillar-en">{p.en}</p>
-            <p>{p.body}</p>
-          </Link>
-        ))}
-      </section>
-
-      <section className="bc-ways">
+      <section className="bc-path">
         <div className="bc-wrap">
-          <h2 className="bc-eyebrow">道は、一つではない。</h2>
-          <div className="bc-ways-list">
-            <Link href="/michi/au" className="bc-way">
-              <span className="bc-way-verb">会う。</span>
-              <span className="bc-way-note">毎月一度、皇居に集まる</span>
+          <p className="bc-label">Activities</p>
+          <h2>道は、一つではない。</h2>
+          <p>毎月一度、皇居に集まります。<br />走っても、歩いても、懇親会だけでも。</p>
+          <div className="bc-actions">
+            <Link href="/michi/au" className="bc-action">
+              錦町ランニングクラブ <ArrowRight aria-hidden size={17} />
             </Link>
+            <Link href="/michi" className="bc-text-link">活動一覧 <ArrowRight aria-hidden size={16} /></Link>
           </div>
-          <Link href="/michi" className="bc-ways-more">道を見る →</Link>
         </div>
       </section>
 
-      <section className="bc-letter">
-        <svg
-          className="bc-letter-rings"
-          viewBox="0 0 680 260"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          {rings(640, 130, 4, 48)}
-        </svg>
-        <div className="bc-wrap bc-letter-inner">
-          <h2 className="bc-eyebrow">なぜ、二人ではじめたのか</h2>
+      <section className="bc-letter bc-wrap bc-split">
+        <div>
+          <p className="bc-label">Our Story</p>
+          <h2>なぜ、二人で<wbr />はじめたのか</h2>
+        </div>
+        <div className="bc-letter-inner">
           <p className="bc-voice bc-letter-lead">
             自分で選んだ道を、誰かと更新していく。
             <br />
@@ -178,68 +199,77 @@ export default function Home() {
           </p>
           <div className="bc-signature">
             <span>大塚貴生　大塚昌代</span>
-            <Link href="/concept">続きを読む</Link>
+            <Link className="bc-text-link" href="/concept">続きを読む <ArrowRight aria-hidden size={16} /></Link>
           </div>
         </div>
       </section>
 
       <section className="bc-faq">
-        <div className="bc-wrap">
-          <h2 className="bc-eyebrow">はじめての方から、よく聞かれること</h2>
-          {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+        <div className="bc-wrap bc-split">
+          <div>
+            <p className="bc-label">FAQ</p>
+            <h2>はじめての方へ</h2>
+          </div>
+          <div>
+            {faqs.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      {next && (
-        <section className="bc-cta" id="join">
-          <div className="bc-wrap">
-            <p className="bc-cta-kicker">
-              vol.{String(next.vol).padStart(2, '0')} ／ becoming lab「自分で選んだ道」
-            </p>
-            <h2>{next.theme}</h2>
-            {next.subtitle && <p className="bc-cta-sub">{next.subtitle}</p>}
-            <p className="bc-cta-guest">{next.guest}</p>
-
-            <dl className="bc-details">
-              <dt>日時</dt>
-              <dd>
-                {formatDate(next.date)}　{next.time}
-                {next.doorsOpen && <span>（開場 {next.doorsOpen}）</span>}
-              </dd>
-              <dt>会場</dt>
-              <dd>
-                {next.venue}
-                <br />
-                <span>{next.address}</span>
-              </dd>
-              <dt>参加費</dt>
-              <dd>{next.fee}</dd>
-            </dl>
-
-            <div className="bc-cta-actions">
-              <a
-                className="bc-btn bc-btn-invert"
-                href={next.applyUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                申し込む
-              </a>
-              <p className="bc-cta-note">申込ページへ移動します</p>
-
-              <div className="bc-letter-signup">
-                今回は都合が合わない方へ　
-                <Link href="/contact">話してみる</Link>
+      {next?.date && (
+        <section className="bc-join" id="join">
+          <div className="bc-wrap bc-join-inner">
+            <div>
+              <p className="bc-label">自分で選んだ道　vol.{next.vol}</p>
+              <h2>{next.theme}</h2>
+              <p className="bc-guest">{next.guest}さん <span>{next.guestRole}</span></p>
+              {next.subtitle && <p>{next.subtitle}</p>}
+              <dl>
+                <dt>日時</dt>
+                <dd>
+                  <time dateTime={next.date}>{formatDate(next.date)} {weekday}</time>　{next.time}
+                  {next.doorsOpen && <span>（開場 {next.doorsOpen}）</span>}
+                </dd>
+                {next.venue && (
+                  <>
+                    <dt>会場</dt>
+                    <dd>{next.venue}<br />{next.address}</dd>
+                  </>
+                )}
+                {next.fee && <><dt>参加費</dt><dd>{next.fee}</dd></>}
+              </dl>
+              <div className="bc-actions">
+                {next.applyUrl && (
+                  <a className="bc-action" href={next.applyUrl} target="_blank" rel="noreferrer">
+                    第{next.vol}回に申し込む <ArrowUpRight aria-hidden size={17} />
+                  </a>
+                )}
+                {next.href && (
+                  <Link className="bc-text-link" href={next.href}>
+                    この回について <ArrowRight aria-hidden size={16} />
+                  </Link>
+                )}
               </div>
+              <p className="bc-welcome">初めての方も、おひとりでの参加も歓迎です。</p>
             </div>
+            {next.flyer && (
+              <a className="bc-flyer" href={next.flyer}>
+                <Image src={next.flyer} alt={`第${next.vol}回 ${next.guest}さんのチラシを拡大する`}
+                  width={1054} height={1492} sizes="(max-width: 400px) 88vw, 360px" />
+              </a>
+            )}
           </div>
         </section>
       )}
+      <div className="bc-contact">
+        <span>{next ? '今回は都合が合わない方へ' : '参加についてのご相談'}</span>
+        <Link href="/contact" className="bc-text-link">話してみる <ArrowRight aria-hidden size={16} /></Link>
+      </div>
     </div>
   );
 }

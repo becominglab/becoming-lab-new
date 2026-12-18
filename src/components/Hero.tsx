@@ -1,128 +1,66 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import { formatDate, nextEvent } from '@/content/events';
+import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
 
-const WEEK = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-
-const weekday = (iso: string) => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return WEEK[new Date(y, m - 1, d).getDay()];
-};
-
-const rings = Array.from({ length: 7 }, (_, i) => (
-  <circle
-    key={i}
-    cx={600}
-    cy={150}
-    r={44 * (i + 1)}
-    fill="none"
-    stroke="var(--bc-mist)"
-    strokeWidth="1"
-    opacity={Math.max(0.1, 0.9 - i * 0.12)}
-    style={{ animationDelay: `${i * 70}ms` }}
-  />
-));
+const scenes = [
+  { name: 'coast', alt: '海を見渡す草原の小道を歩く人' },
+  { name: 'forest', alt: '木漏れ日の中を並んで歩く二人' },
+  { name: 'tokyo', alt: '朝日を浴びて皇居のお堀沿いを走る人' },
+];
 
 export default function Hero() {
-  const next = nextEvent();
+  const [index, setIndex] = useState(0);
 
-  if (next?.flyer && next.date && next.href && next.applyUrl) {
-    const day = new Intl.DateTimeFormat('ja-JP', {
-      timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', weekday: 'short',
-    }).format(new Date(next.date));
-
-    return (
-      <section className="bc-feature">
-        <div className="bc-wrap bc-feature-grid">
-          <div>
-            <p className="bc-feature-series">次回「自分で選んだ道」 vol.{next.vol}</p>
-            <h1>{next.theme}</h1>
-            <p className="bc-feature-guest">
-              {next.guest}さん
-              <span>{next.guestRole}</span>
-            </p>
-            <div className="bc-feature-info">
-              <p><time dateTime={next.date}>{day}</time> <span className="whitespace-nowrap">{next.time}</span></p>
-              <p>{next.venue}　{next.doorsOpen} 受付開始</p>
-              <p>参加費　{next.fee}</p>
-            </div>
-            <div className="bc-next-actions">
-              <a className="bc-btn" href={next.applyUrl} target="_blank" rel="noreferrer">
-                第{next.vol}回に申し込む ↗
-              </a>
-              <Link className="bc-next-more" href={next.href}>詳しく見る →</Link>
-            </div>
-            <p className="bc-feature-welcome">初めての方も、おひとりでの参加も歓迎です。</p>
-          </div>
-          <a className="bc-feature-flyer" href={next.flyer}>
-            <Image src={next.flyer} alt={`第${next.vol}回 ${next.guest}さんのチラシを拡大する`}
-              width={1054} height={1492} sizes="(max-width: 400px) 90vw, 360px" preload />
-          </a>
-        </div>
-      </section>
-    );
+  function changeScene(step: number) {
+    setIndex((current) => (current + step + scenes.length) % scenes.length);
   }
 
   return (
-    <section className="bc-hero-main">
-      <svg
-        className="bc-hero-rings"
-        viewBox="0 0 680 300"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {rings}
-      </svg>
-
-      <div className="bc-wrap bc-hero-grid">
-        <div className="bc-hero-copy">
-          <h1>
-            人は、いつからでも
-            <br />
-            選び直せる。
-          </h1>
-          <p className="bc-voice bc-hero-sub2">仲間がいれば、何度でも。</p>
-          <div className="bc-triad-rule" aria-hidden="true" />
-          <p className="bc-triad-line">会う、整う、更新する。</p>
+    <section className="bc-cover" aria-labelledby="home-title">
+      {scenes.map((scene, i) => (
+        <Image
+          key={scene.name}
+          src={`/images/home/${scene.name}.webp`}
+          className={`bc-scene bc-${scene.name}`}
+          alt={scene.alt}
+          aria-hidden={i !== index}
+          fill
+          unoptimized
+          preload={i === 0}
+          fetchPriority={i === 0 ? 'high' : 'low'}
+        />
+      ))}
+      <div className="bc-cover-copy">
+        <h1 id="home-title">人は、いつからでも<br />選び直せる。</h1>
+        <p>仲間がいれば、何度でも。</p>
+        <Link href="/concept" className="bc-text-link">
+          becoming lab について <ArrowRight aria-hidden size={20} strokeWidth={1.4} />
+        </Link>
+      </div>
+      <div className="bc-cover-base">
+        <a href="#discover" className="bc-scroll">
+          <ArrowDown aria-hidden size={18} strokeWidth={1.5} /> SCROLL
+        </a>
+        <div className="bc-controls" role="group" aria-label="風景を切り替える">
+          <span className="bc-counter" aria-live="polite" aria-atomic="true">
+            <span className="sr-only">{scenes[index].alt}　</span>
+            {String(index + 1).padStart(2, '0')}
+            <span className="bc-progress" aria-hidden>
+              <span style={{ width: `${((index + 1) / scenes.length) * 100}%` }} />
+            </span>
+            <span className="sr-only"> / </span>
+            {String(scenes.length).padStart(2, '0')}
+          </span>
+          <button type="button" aria-label="前の風景" onClick={() => changeScene(-1)}>
+            <ArrowLeft aria-hidden size={20} strokeWidth={1.4} />
+          </button>
+          <button type="button" aria-label="次の風景" onClick={() => changeScene(1)}>
+            <ArrowRight aria-hidden size={20} strokeWidth={1.4} />
+          </button>
         </div>
-
-        {next && (
-          <div className="bc-hero-card">
-            <h2 className="bc-card-label">次に会えるのは</h2>
-            <p className="bc-card-date">
-              {formatDate(next.date)}
-              <span>{next.date ? weekday(next.date) : ''}</span>
-            </p>
-            <p className="bc-card-name">{next.guest}</p>
-            <p className="bc-card-theme">{next.theme}</p>
-            <dl className="bc-card-details">
-              <dt>時間</dt>
-              <dd>{next.time}</dd>
-              <dt>会場</dt>
-              <dd>{next.venue}</dd>
-              <dt>参加費</dt>
-              <dd>{next.fee}</dd>
-            </dl>
-            {next.applyUrl && (
-              <a
-                className="bc-btn bc-card-btn"
-                href={next.applyUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                申し込む
-              </a>
-            )}
-            <p className="bc-card-note">
-              初めての方も、お一人での参加も歓迎です。
-            </p>
-            {next.href && (
-              <Link className="bc-card-more" href={next.href}>
-                この回について詳しく →
-              </Link>
-            )}
-          </div>
-        )}
       </div>
     </section>
   );
