@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { formatDate, nextEvent } from '@/content/events';
 
@@ -24,6 +25,43 @@ const rings = Array.from({ length: 7 }, (_, i) => (
 
 export default function Hero() {
   const next = nextEvent();
+
+  if (next?.flyer && next.date && next.href && next.applyUrl) {
+    const day = new Intl.DateTimeFormat('ja-JP', {
+      timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', weekday: 'short',
+    }).format(new Date(next.date));
+
+    return (
+      <section className="bc-feature">
+        <div className="bc-wrap bc-feature-grid">
+          <div>
+            <p className="bc-feature-series">次回「自分で選んだ道」 vol.{next.vol}</p>
+            <h1>{next.theme}</h1>
+            <p className="bc-feature-guest">
+              {next.guest}さん
+              <span>{next.guestRole}</span>
+            </p>
+            <div className="bc-feature-info">
+              <p><time dateTime={next.date}>{day}</time> <span className="whitespace-nowrap">{next.time}</span></p>
+              <p>{next.venue}　{next.doorsOpen} 受付開始</p>
+              <p>参加費　{next.fee}</p>
+            </div>
+            <div className="bc-next-actions">
+              <a className="bc-btn" href={next.applyUrl} target="_blank" rel="noreferrer">
+                第{next.vol}回に申し込む ↗
+              </a>
+              <Link className="bc-next-more" href={next.href}>詳しく見る →</Link>
+            </div>
+            <p className="bc-feature-welcome">初めての方も、おひとりでの参加も歓迎です。</p>
+          </div>
+          <a className="bc-feature-flyer" href={next.flyer}>
+            <Image src={next.flyer} alt={`第${next.vol}回 ${next.guest}さんのチラシを拡大する`}
+              width={1054} height={1492} sizes="(max-width: 400px) 90vw, 360px" preload />
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="bc-hero-main">

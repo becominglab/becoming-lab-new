@@ -1,7 +1,7 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/content/event-schema";
-import { events, formatDate } from "@/content/events";
+import { formatDate, pastEvents } from "@/content/events";
 
 export const metadata = {
   title: "これまでのスピーカー",
@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default function ArchivePage() {
-  const past = events.filter((e) => e.guest).slice().reverse();
+  const past = pastEvents();
 
   return (
     <>

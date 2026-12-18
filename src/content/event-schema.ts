@@ -1,5 +1,5 @@
 // 構造化データの定義。イベントの中身は content/events.ts を参照します。
-import { events } from '@/content/events';
+import { eventEnded, events } from '@/content/events';
 
 export const SITE_URL = 'https://becominglab.life';
 
@@ -33,7 +33,7 @@ export function eventJsonLd(vol: number): Record<string, unknown> {
   if (!e || !e.date) {
     return { '@context': 'https://schema.org', '@type': 'Event', name: `自分で選んだ道 vol.${vol}` };
   }
-  const past = new Date(`${e.date}T21:30:00+09:00`) < new Date();
+  const past = eventEnded(e.date);
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',

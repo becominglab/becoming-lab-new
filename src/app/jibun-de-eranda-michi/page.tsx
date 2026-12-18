@@ -6,17 +6,16 @@ export const metadata = {
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { seriesJsonLd, breadcrumbJsonLd } from "@/content/event-schema";
-import { events, formatDate, nextEvent } from "@/content/events";
+import { formatDate, nextEvent, pastEvents } from "@/content/events";
 
 export default function KataribePage() {
   // 概要とFAQは、直近の回の情報（content/events.ts）から組み立てる
-  const n = nextEvent();
-  const venue = n?.venue ?? "神田SDGsコネクション 3階";
-  const address = n?.address ?? "東京都千代田区神田錦町2-9-15";
-  const time = n?.time ?? "19:30 – 21:30";
-  const doors = n?.doorsOpen ?? "19:15";
-  const fee = n?.fee ?? "3,000円（税込・懇親会費を含みます）";
-  const upcoming = n?.date && n.date >= new Date().toISOString().slice(0, 10) ? n : null;
+  const upcoming = nextEvent();
+  const venue = upcoming?.venue ?? "神田SDGsコネクション 3階";
+  const address = upcoming?.address ?? "東京都千代田区神田錦町2-9-15";
+  const time = upcoming?.time ?? "19:30 – 21:30";
+  const doors = upcoming?.doorsOpen ?? "19:15";
+  const fee = upcoming?.fee ?? "3,000円（税込・懇親会費を含みます）";
 
   const overview = [
     { k: "頻度", v: "月に一度" },
@@ -110,23 +109,19 @@ export default function KataribePage() {
           <div className="mb-16">
             <h2 className="text-xl font-bold text-gray-900 mb-6">これまでのスピーカー</h2>
             <div className="space-y-6">
-              {events
-                .filter((e) => e.guest)
-                .slice()
-                .reverse()
-                .map((e) => (
-                  <Link
-                    key={e.vol}
-                    href={e.href ?? "/jibun-de-eranda-michi"}
-                    className="block border-l-2 border-stone-200 pl-6 hover:border-[#1B6B7A] transition-colors"
-                  >
-                    <p className="text-xs text-gray-400 mb-1">
-                      vol.{String(e.vol).padStart(2, "0")}　{formatDate(e.date)}
-                    </p>
-                    <h3 className="font-bold text-gray-900 mb-1">{e.guest}</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">{e.theme}</p>
-                  </Link>
-                ))}
+              {pastEvents().map((e) => (
+                <Link
+                  key={e.vol}
+                  href={e.href ?? "/jibun-de-eranda-michi"}
+                  className="block border-l-2 border-stone-200 pl-6 hover:border-[#1B6B7A] transition-colors"
+                >
+                  <p className="text-xs text-gray-400 mb-1">
+                    vol.{String(e.vol).padStart(2, "0")}　{formatDate(e.date)}
+                  </p>
+                  <h3 className="font-bold text-gray-900 mb-1">{e.guest}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{e.theme}</p>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

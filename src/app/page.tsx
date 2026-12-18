@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
-import RingMark from '@/components/RingMark';
 import Hero from '@/components/Hero';
 import PastSpeakers from '@/components/PastSpeakers';
 import Voices from '@/components/Voices';
 import { formatDate, nextEvent } from '@/content/events';
 import '@/styles/becoming.css';
 import { faqJsonLd } from '@/content/event-schema';
+
+export const revalidate = 3600;
 
 const rings = (cx: number, cy: number, count: number, step: number) =>
   Array.from({ length: count }, (_, i) => (

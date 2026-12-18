@@ -1,216 +1,79 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { eventJsonLd, breadcrumbJsonLd } from "@/content/event-schema";
 
-const APPLY_URL = "https://forms.gle/y2NegAebsgLGruJn9";
+const title = "開催報告 vol.10 山川胡桃さん「人と人を繋ぎ、人に与える生き方」";
+const description = "2026年12月17日、神田錦町で開催した「自分で選んだ道」第10回。山川胡桃さんが語ったラジオ、アイドル、営業代行の経験と、懇親会で伺った参加者の皆さんの感想をご紹介します。";
+const path = "/jibun-de-eranda-michi/vol10";
 
 export const metadata: Metadata = {
-  title: "第十回 自分で選んだ道 vol.10",
-  description:
-    "SPEAR HEADS株式会社 代表取締役の山川胡桃さんをお迎えします。テーマは「人と人を繋ぎ、人に与える生き方」。営業やMCを通じて人をつなぐ、その原点を伺います。2026年12月17日（木）19:30より、神田錦町にて開催。",
-  alternates: { canonical: "/jibun-de-eranda-michi/vol10" },
+  title,
+  description,
+  alternates: { canonical: path },
   openGraph: {
-    title: "第十回 自分で選んだ道 vol.10｜人と人を繋ぎ、人に与える生き方",
-    description:
-      "SPEAR HEADS株式会社 代表取締役・山川胡桃さんをお迎えします。2026年12月17日（木）19:30より、神田錦町にて開催。",
-    url: "https://becominglab.life/jibun-de-eranda-michi/vol10",
+    title, description, url: path,
     images: [{ url: "/images/og.png", width: 1200, height: 630, alt: "becoming lab" }],
   },
 };
-
-const forYou = [
-  "人と人をつなぐ仕事や役割に、関心がある",
-  "「まず自分から与える」という姿勢の、背景を聞いてみたい",
-  "若くして起業した人の、道の選び方に触れたい",
-  "これからの自分の仕事や生き方を考えたい",
-];
 
 export default function Vol10Page() {
   return (
     <main className="min-h-screen bg-white text-stone-900">
       <JsonLd data={eventJsonLd(10)} />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "自分で選んだ道", path: "/jibun-de-eranda-michi" },
-          { name: "vol.10 山川胡桃", path: "/jibun-de-eranda-michi/vol10" },
-        ])}
-      />
+      <JsonLd data={breadcrumbJsonLd([
+        { name: "自分で選んだ道", path: "/jibun-de-eranda-michi" },
+        { name: "vol.10 山川胡桃", path },
+      ])} />
 
-      {/* Hero */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-white pointer-events-none" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <span className="inline-block text-xs tracking-[0.3em] text-stone-500 mb-8 font-medium">
-            「自分で選んだ道」 vol.10
-          </span>
-          <h1 className="text-3xl md:text-5xl font-light leading-tight mb-8 tracking-tight">
-            人と人を繋ぎ、
-            <br />
-            <span className="font-normal">人に与える生き方</span>
-          </h1>
-          <p className="text-base md:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
-            営業代行、MCも得意な若き経営者。
-            <br />
-            人をつなぐ胡桃さんの原点へ。
-          </p>
-          <a
-            href={APPLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-12 px-8 py-4 bg-stone-900 text-white hover:bg-stone-700 transition-colors duration-300"
-          >
-            <span className="text-sm">▶</span>
-            <span>参加を申し込む</span>
-          </a>
-        </div>
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="w-px h-12 bg-gradient-to-b from-stone-300 to-transparent" />
-        </div>
-      </section>
+      <header className="px-6 pt-40 pb-20 text-center bg-gradient-to-b from-stone-100/60 to-white">
+        <p className="text-xs tracking-widest text-stone-600 mb-8">「自分で選んだ道」 vol.10　開催報告</p>
+        <h1 className="text-3xl md:text-5xl font-light leading-snug mb-8 tracking-tight">
+          人と人を繋ぎ、<br />
+          <span className="font-normal">人に与える生き方</span>
+        </h1>
+        <p className="text-xl">山川 胡桃さん</p>
+        <p className="mt-3 text-sm text-stone-600">2026年12月17日（木）<br />神田SDGsコネクション 3階</p>
+      </header>
 
-      {/* Speaker */}
-      <section className="px-6 py-24 bg-stone-50">
+      <section className="px-6 py-20 bg-stone-50">
         <div className="max-w-2xl mx-auto">
-          <span className="text-xs tracking-[0.3em] text-stone-400 block mb-4">SPEAKER</span>
-          <h2 className="text-2xl font-light mb-12 tracking-tight">スピーカーについて</h2>
-          <div className="space-y-6 text-stone-700 leading-relaxed">
-            <p className="text-lg font-light">山川 胡桃</p>
-            <p>SPEAR HEADS株式会社 代表取締役。</p>
-            <p>営業代行・営業支援を展開し、MCも得意。歌って踊って、よく喋る元アイドル。</p>
-            <p>趣味はランニング、銭湯、サウナと、その後のお酒。屋上農園づくりを構想中。</p>
-            <p className="pt-4 border-t border-stone-200 text-stone-600 italic">
-              その根底にあるのは、まず自分から与える姿勢。
-            </p>
-            <p className="text-stone-500">完成された答えではなく、途中のまま語る、その一夜。</p>
+          <h2 className="text-2xl font-light mb-8">ラジオ、アイドル、そして営業代行</h2>
+          <div className="space-y-6 text-stone-700 leading-loose">
+            <p>3月から月に一度、神田錦町で開いてきた「自分で選んだ道」。第10回はSPEAR HEADS株式会社の代表取締役、山川胡桃さんをお迎えしました。</p>
+            <p>ラジオが大好きで、自分で番組をつくり、配信を始めた胡桃さん。念願かなって、レインボータウンFMで月に一度、パーソナリティを務めました。</p>
+            <p>アイドルとして活動していた頃には、ステージ写真を使ってSNSで大喜利をしていたそうです。当日は、その写真や歌って踊る映像も見せてくださいました。</p>
+            <p>同じ時期に取り組んでいた営業代行の仕事では、約50人の中で電話営業の成績トップに。胡桃さんは、営業を、土を整え、種をまき、水をやり、時間をかけて作物を育てる農業にたとえました。</p>
+            <p>この日のテーマは「人と人を繋ぎ、人に与える生き方」。お話の結びに、ご自身もたくさんの人に助けられてきたから、少しずつ、少しずつ、丁寧に返していきたいと話してくださいました。</p>
           </div>
         </div>
       </section>
 
-      {/* Theme */}
-      <section className="px-6 py-24">
+      <section className="px-6 py-20">
         <div className="max-w-2xl mx-auto">
-          <span className="text-xs tracking-[0.3em] text-stone-400 block mb-4">THEME</span>
-          <h2 className="text-2xl font-light mb-8 tracking-tight">
-            その生き方は、
-            <br />
-            どこから生まれたのか。
-          </h2>
-          <div className="space-y-6 text-stone-700 leading-relaxed">
-            <p>営業やMCを通じて、人と人をつなぐ胡桃さん。</p>
-            <p>その根底にあるのは、まず自分から与える姿勢です。その生き方は、どこから生まれたのでしょうか。</p>
-            <p>幼少期の経験から、今、大切にしている想いまで。なぜ、その想いをカタチにしたいのか。</p>
-            <p>屋上農園という夢も交えながら、胡桃さんが「自分で選んだ道」を伺います。</p>
+          <h2 className="text-2xl font-light mb-8">懇親会で伺った、皆さんの声</h2>
+          <div className="space-y-6 text-stone-700 leading-loose">
+            <p>質疑応答と記念撮影のあとは、懇親会へ。幅広い年代の方々が集まり、これまでのキャリアもさまざまな皆さんが、今度はお互いの話に耳を傾けました。</p>
+            <p>胡桃さんの人柄をより深く知ることができて、ますます好きになった。そんな感想をいただきました。</p>
+            <p>ご自身の生き方を振り返るきっかけになったという方も、若い方たちの可能性を感じて、これからもっと応援したいと話してくださった方もいらっしゃいました。</p>
+            <p>胡桃さん、そしてこの一年、神田に足を運んでくださった皆さま、本当にありがとうございました。</p>
           </div>
-          <div className="mt-12">
-            <Image
-              src="/images/jibun-de-eranda-michi/vol10.jpg"
-              alt="becoming lab vol.10 人と人を繋ぎ、人に与える生き方 山川胡桃"
-              width={360}
-              height={509}
-              className="w-full max-w-sm mx-auto h-auto border border-stone-200"
-            />
-          </div>
+          <Link className="block mt-10 text-[#1B6B7A] underline underline-offset-4" href="/blog/n20261217kurumi">
+            読みもの「ひとりの話を聴きに来て、隣の人の話も聴きたくなる。」へ
+          </Link>
         </div>
       </section>
 
-      {/* Event details */}
-      <section className="px-6 py-24 bg-stone-50">
-        <div className="max-w-2xl mx-auto">
-          <span className="text-xs tracking-[0.3em] text-stone-400 block mb-4">EVENT DETAILS</span>
-          <h2 className="text-2xl font-light mb-12 tracking-tight">開催概要</h2>
-          <div className="border border-stone-200 divide-y divide-stone-200 bg-white">
-            <div className="flex">
-              <div className="w-28 md:w-36 px-4 py-4 bg-stone-50 text-sm text-stone-500 flex-shrink-0">日時</div>
-              <div className="px-4 py-4 text-stone-800">
-                2026年12月17日（木）
-                <br />
-                開場 19:15 / 19:30〜21:30
-                <br />
-                <span className="text-sm text-stone-500">※懇親会を含みます</span>
-              </div>
-            </div>
-            <div className="flex">
-              <div className="w-28 md:w-36 px-4 py-4 bg-stone-50 text-sm text-stone-500 flex-shrink-0">場所</div>
-              <div className="px-4 py-4 text-stone-800">
-                神田SDGsコネクション 3階
-                <br />
-                <span className="text-sm text-stone-500">東京都千代田区神田錦町2-9-15</span>
-              </div>
-            </div>
-            <div className="flex">
-              <div className="w-28 md:w-36 px-4 py-4 bg-stone-50 text-sm text-stone-500 flex-shrink-0">参加費</div>
-              <div className="px-4 py-4 text-stone-800">
-                3,000円（税込）
-                <br />
-                <span className="text-sm text-stone-500">※懇親会費を含みます</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* For you */}
-      <section className="px-6 py-24">
-        <div className="max-w-2xl mx-auto">
-          <span className="text-xs tracking-[0.3em] text-stone-400 block mb-4">FOR YOU</span>
-          <h2 className="text-2xl font-light mb-12 tracking-tight">こんな方へ</h2>
-          <ul className="space-y-4">
-            {forYou.map((t) => (
-              <li key={t} className="flex items-start gap-4 text-stone-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-stone-400 mt-2.5 flex-shrink-0" />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* From host */}
-      <section className="px-6 py-24 bg-stone-50">
-        <div className="max-w-2xl mx-auto">
-          <span className="text-xs tracking-[0.3em] text-stone-400 block mb-4">FROM HOST</span>
-          <h2 className="text-2xl font-light mb-12 tracking-tight">この会について</h2>
-          <div className="space-y-6 text-stone-700 leading-relaxed">
-            <p>becoming labでは、毎回一人のスピーカーに、人生の途中を語ってもらっています。</p>
-            <p>
-              記念すべき第十回は、山川胡桃さんです。
-              <br />
-              営業代行の会社を率い、MCとして場をつくり、人と人をつないでいる人です。
-            </p>
-            <p>
-              なぜ、まず自分から与えるのか。
-              <br />
-              その姿勢の原点を、幼少期の経験からたどります。
-            </p>
-            <p>初めての方も、お久しぶりの方も歓迎です。皆さまとお会いできることを楽しみにしています。</p>
-            <p className="pt-8 text-sm text-stone-500">becoming lab 主宰</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Join */}
-      <section className="px-6 py-24 bg-stone-900 text-white">
-        <div className="max-w-2xl mx-auto text-center">
-          <span className="text-xs tracking-[0.3em] text-stone-500 block mb-4">JOIN US</span>
-          <h2 className="text-2xl font-light mb-8 tracking-tight">参加申し込み</h2>
-          <a
-            href={APPLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-stone-900 hover:bg-stone-100 transition-colors duration-300"
-          >
-            <span className="text-sm">▶</span>
-            <span>参加を申し込む</span>
-          </a>
-          <p className="text-sm text-stone-500 mt-8">※ 定員に達し次第、締め切らせていただきます</p>
-          <p className="mt-10">
-            <Link href="/jibun-de-eranda-michi" className="text-sm text-stone-400 hover:text-white transition-colors">
-              ← 「自分で選んだ道」一覧へ
-            </Link>
-          </p>
-        </div>
+      <section className="px-6 py-20 text-center bg-stone-900 text-white">
+        <p className="text-sm text-stone-300 mb-6">次回 vol.11　2027年1月21日（木）</p>
+        <h2 className="text-2xl font-light leading-relaxed">その人にしか伝えられない<br />言葉を見つける</h2>
+        <p className="mt-4">仲川よしのさん</p>
+        <Link href="/jibun-de-eranda-michi/vol11" className="inline-block mt-10 px-8 py-4 bg-white text-stone-900 hover:bg-stone-100">
+          第11回の詳細・お申し込み
+        </Link>
+        <p className="mt-10">
+          <Link href="/jibun-de-eranda-michi" className="text-sm text-stone-300 hover:text-white">← 「自分で選んだ道」一覧へ</Link>
+        </p>
       </section>
     </main>
   );

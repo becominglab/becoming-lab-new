@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { events, formatDate } from "@/content/events";
+import { events, formatDate, nextEvent } from "@/content/events";
 import "@/styles/becoming.css";
 import JsonLd from '@/components/JsonLd';
 import { speakersJsonLd } from '@/content/event-schema';
@@ -43,7 +43,7 @@ const gifts = [
 
 export default function MembersPage() {
   const speakers = events.filter((e) => e.guest && e.date).slice().reverse();
-  const today = new Date().toISOString().slice(0, 10);
+  const next = nextEvent();
 
   return (
     <div className="bc">
@@ -67,7 +67,7 @@ export default function MembersPage() {
       <section className="bc-wrap bc-block">
         <div className="bc-speakers">
           {speakers.map((e, i) => {
-            const upcoming = e.date! >= today;
+            const upcoming = e.vol === next?.vol;
             return (
               <Reveal key={e.vol} delay={i * 90}>
                 <div className="bc-speaker">

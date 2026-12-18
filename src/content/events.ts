@@ -17,6 +17,8 @@ export type BecomingEvent = {
   address?: string;
   fee?: string;
   applyUrl?: string;
+  flyer?: string;
+  guestRole?: string;
 };
 
 /**
@@ -125,7 +127,7 @@ export const events: BecomingEvent[] = [
     date: '2026-12-17',
     guest: '山川胡桃',
     theme: '人と人を繋ぎ、人に与える生き方',
-    subtitle: '営業代行 × MC × 起業。人をつなぐ胡桃さんの、まず自分から与える姿勢の原点へ',
+    subtitle: 'ラジオ、アイドル、営業代行。山川胡桃さんが語った、受け取ったものを少しずつ丁寧に返していくという想い。',
     short: '人と人を繋ぎ、人に与える生き方',
     time: '19:30 – 21:30',
     doorsOpen: '19:15',
@@ -135,28 +137,40 @@ export const events: BecomingEvent[] = [
     applyUrl: 'https://forms.gle/y2NegAebsgLGruJn9',
     href: '/jibun-de-eranda-michi/vol10',
   },
-  { vol: 11, date: null, guest: null, theme: null },
+  {
+    vol: 11,
+    date: '2027-01-21',
+    guest: '仲川よしの',
+    theme: 'その人にしか伝えられない言葉を見つける',
+    subtitle: '対話の中で受け取った想いを、ご本人へ、そして一冊の本にして読者へ。出版プロデューサー・執筆家の仲川よしのさんに伺います。',
+    time: '19:30 – 21:30',
+    doorsOpen: '19:15',
+    venue: '神田SDGsコネクション 3階',
+    address: '東京都千代田区神田錦町2-9-15',
+    fee: '3,000円（懇親会費込み）',
+    applyUrl: 'https://forms.gle/rh7HGXNd4MfxUXiTA',
+    flyer: '/images/jibun-de-eranda-michi/vol11.jpg',
+    guestRole: '出版プロデューサー・執筆家',
+    href: '/jibun-de-eranda-michi/vol11',
+  },
   { vol: 12, date: null, guest: null, theme: null },
 ];
 
 export const formatDate = (iso: string | null) =>
   iso ? iso.replace(/-/g, '.') : '';
 
-/** 開催予定日が今日以降で、いちばん近い回 */
+/** 日本時間の終演を境に、当日の回を開催済みに切り替える。 */
+export const eventEnded = (date: string) =>
+  Date.parse(`${date}T21:30:00+09:00`) <= Date.now();
+
 export const nextEvent = () => {
-  const today = new Date().toISOString().slice(0, 10);
-  return (
-    events.find((e) => e.date && e.date >= today && e.guest) ??
-    [...events].reverse().find((e) => e.guest) ??
-    null
-  );
+  return events.find((e) => e.date && e.guest && !eventEnded(e.date)) ?? null;
 };
 
 /** 開催済みの回を、新しい順に */
 export const pastEvents = () => {
-  const next = nextEvent();
   return events
-    .filter((e) => e.guest && e.date && e.vol !== next?.vol)
+    .filter((e) => e.guest && e.date && eventEnded(e.date))
     .slice()
     .reverse();
 };
